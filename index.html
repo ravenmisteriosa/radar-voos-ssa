@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#0A0A0B">
+<title>Radar de Voos SSA · Ofertas ao Vivo</title>
+<meta name="description" content="Radar diário de passagens baratas saindo de Salvador (SSA) para o Brasil e o mundo. Abaixo da meta, quedas bruscas e menores preços históricos.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0A0A0B; --panel:#131317; --panel2:#191920; --line:#26262f; --line2:#34343f;
+    --ink:#F2F2F4; --ink2:#A6A6B2; --ink3:#6E6E7B;
+    --amber:#FFC24B;
+    --lime:#C8FF3D;
+    --hot:#FF7A45;
+    --gold:#FFD66B;
+    --blue:#6AA6FF;
+    --r:14px; --r2:10px;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:
+      radial-gradient(1200px 600px at 80% -10%, rgba(255,194,75,.06), transparent 60%),
+      radial-gradient(900px 500px at -10% 10%, rgba(106,166,255,.05), transparent 55%),
+      var(--bg);
+    color:var(--ink);
+    font-family:"DM Sans",system-ui,sans-serif;
+    -webkit-font-smoothing:antialiased;
+    min-height:100vh;
+    padding:env(safe-area-inset-top) env(safe-area-inset-right) calc(40px + env(safe-area-inset-bottom)) env(safe-area-inset-left);
+  }
+  .wrap{max-width:760px;margin:0 auto;padding:22px 18px 0}
+
+  header{padding:8px 0 14px}
+  .kicker{font-family:"DM Mono",monospace;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--amber);opacity:.85}
+  h1{font-family:"Bricolage Grotesque","DM Sans",sans-serif;font-weight:800;font-size:clamp(30px,8vw,46px);line-height:.98;letter-spacing:-.02em;margin:6px 0 0}
+  h1 .arr{color:var(--amber)}
+  .sub{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin-top:14px;color:var(--ink2);font-size:13px}
+  .sub .dot{width:4px;height:4px;border-radius:50%;background:var(--line2);display:inline-block}
+  .chip{display:inline-flex;align-items:center;gap:6px;font-family:"DM Mono",monospace;font-size:12px;color:var(--ink);background:var(--panel2);border:1px solid var(--line);border-radius:999px;padding:5px 11px}
+  .chip a{color:var(--amber);text-decoration:none}
+  .live{position:relative;padding-left:16px}
+  .live::before{content:"";position:absolute;left:6px;top:50%;transform:translateY(-50%);width:7px;height:7px;border-radius:50%;background:var(--lime);box-shadow:0 0 0 0 rgba(200,255,61,.6);animation:pulse 2.2s infinite}
+  @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(200,255,61,.55)}70%{box-shadow:0 0 0 7px rgba(200,255,61,0)}100%{box-shadow:0 0 0 0 rgba(200,255,61,0)}}
+
+  .controls{position:sticky;top:0;z-index:5;padding:12px 0;margin:6px 0 4px;background:linear-gradient(to bottom,var(--bg) 70%,transparent)}
+  .search{width:100%;background:var(--panel);border:1px solid var(--line);color:var(--ink);font-family:"DM Sans",sans-serif;font-size:15px;padding:13px 14px;border-radius:var(--r2);outline:none}
+  .search::placeholder{color:var(--ink3)}
+  .search:focus{border-color:var(--line2);box-shadow:0 0 0 3px rgba(255,194,75,.08)}
+  .row{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+  .seg{display:inline-flex;background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:3px}
+  .seg button{appearance:none;border:0;background:transparent;color:var(--ink2);font-family:"DM Sans",sans-serif;font-size:13px;font-weight:600;padding:7px 13px;border-radius:999px;cursor:pointer;transition:.15s}
+  .seg button.on{background:var(--ink);color:#0a0a0b}
+  .seg.alt button.on{background:var(--amber);color:#1a1305}
+
+  .bucket{margin:22px 0 4px}
+  .bucket-head{display:flex;align-items:center;gap:10px;margin:0 0 12px}
+  .bucket-head .ico{font-size:17px}
+  .bucket-head h2{font-family:"Bricolage Grotesque",sans-serif;font-weight:700;font-size:15px;letter-spacing:.01em;margin:0}
+  .bucket-head .n{font-family:"DM Mono",monospace;font-size:12px;color:var(--ink3);margin-left:auto}
+  .bucket-head .ln{height:1px;flex:1;background:var(--line);margin-left:4px}
+
+  .deal{position:relative;display:block;text-decoration:none;color:inherit;background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:15px 16px;margin-bottom:10px;transition:transform .12s ease,border-color .15s ease,background .15s ease}
+  .deal:hover{transform:translateY(-1px);border-color:var(--line2);background:var(--panel2)}
+  .deal .top{display:flex;align-items:flex-start;gap:12px}
+  .deal .city{font-family:"Bricolage Grotesque",sans-serif;font-weight:700;font-size:18px;letter-spacing:-.01em;line-height:1.15}
+  .deal .route{font-family:"DM Mono",monospace;font-size:12px;color:var(--ink2);margin-top:3px}
+  .deal .route .ar{color:var(--amber)}
+  .price{margin-left:auto;text-align:right;flex:none}
+  .price .v{font-family:"DM Mono",monospace;font-weight:500;font-size:23px;line-height:1;color:var(--amber);letter-spacing:-.01em}
+  .price .sub2{font-family:"DM Mono",monospace;font-size:10.5px;color:var(--ink3);margin-top:5px;white-space:nowrap}
+  .meta{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin-top:12px;font-family:"DM Mono",monospace;font-size:12px;color:var(--ink2)}
+  .meta .sep{color:var(--line2)}
+  .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:11px}
+  .tag{font-family:"DM Mono",monospace;font-size:10.5px;letter-spacing:.02em;padding:3px 8px;border-radius:999px;border:1px solid transparent;white-space:nowrap}
+  .tag.low{color:#1a1305;background:var(--gold)}
+  .tag.drop{color:var(--hot);background:rgba(255,122,69,.12);border-color:rgba(255,122,69,.3)}
+  .tag.target{color:var(--lime);background:rgba(200,255,61,.10);border-color:rgba(200,255,61,.28)}
+  .tag.cabin{color:var(--ink2);background:var(--panel2);border-color:var(--line)}
+  .tag.visa{color:var(--blue);background:rgba(106,166,255,.10);border-color:rgba(106,166,255,.28)}
+
+  @media(hover:hover){
+    .deal::after{content:"ver voo →";position:absolute;right:16px;bottom:14px;font-family:"DM Mono",monospace;font-size:11px;color:var(--ink3);opacity:0;transition:.15s}
+    .deal:hover::after{opacity:1;color:var(--amber)}
+  }
+
+  .state{text-align:center;padding:60px 20px;color:var(--ink2)}
+  .state .big{font-family:"Bricolage Grotesque",sans-serif;font-weight:700;font-size:20px;color:var(--ink);margin-bottom:8px}
+  .state .em{font-size:34px;margin-bottom:14px;opacity:.85}
+  .state code{font-family:"DM Mono",monospace;background:var(--panel2);border:1px solid var(--line);padding:2px 7px;border-radius:6px;color:var(--amber)}
+  .skel{height:92px;border-radius:var(--r);background:linear-gradient(100deg,var(--panel) 30%,var(--panel2) 50%,var(--panel) 70%);background-size:200% 100%;animation:sh 1.3s infinite;margin-bottom:10px;border:1px solid var(--line)}
+  @keyframes sh{to{background-position:-200% 0}}
+
+  footer{margin-top:34px;padding-top:18px;border-top:1px solid var(--line);color:var(--ink3);font-size:12px;line-height:1.6}
+  footer a{color:var(--ink2)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="kicker">Radar Automático · Travelpayouts × Telegram</div>
+    <h1>Radar SSA <span class="arr">↔</span></h1>
+    <div class="sub" id="sub">
+      <span class="chip" id="origins">SSA · Salvador</span>
+      <span class="dot"></span>
+      <span class="chip live" id="updated">carregando…</span>
+      <span class="chip"><a href="./dashboard.html">Tabela completa →</a></span>
+    </div>
+  </header>
+
+  <div class="controls">
+    <input class="search" id="search" type="search" placeholder="Buscar cidade, país ou código… (ex.: Lisboa, EZE, Rio)" autocomplete="off">
+    <div class="row">
+      <div class="seg alt" id="tierseg">
+        <button data-tier="all" class="on">Todos</button>
+        <button data-tier="domestic">🇧🇷 Brasil</button>
+        <button data-tier="international">🌍 Internacional</button>
+      </div>
+      <div class="seg" id="sortseg">
+        <button data-sort="score" class="on">Melhor oferta</button>
+        <button data-sort="price">Mais barato</button>
+        <button data-sort="date">Mais próximo</button>
+      </div>
+    </div>
+  </div>
+
+  <main id="main">
+    <div class="skel"></div><div class="skel"></div><div class="skel"></div>
+  </main>
+
+  <footer>
+    <div>Passagens de ida e volta saindo de Salvador (SSA), atualizadas 2x ao dia via GitHub Actions. Tarifas variam rápido — confirme sempre antes de comprar.</div>
+    <div style="margin-top:8px"><span class="tag cabin" style="display:inline-block">~só mochila/mão?</span> = cia ultra low-cost (confira franquia de bagagem).</div>
+  </footer>
+</div>
+
+<script>
+const STATE = { data:null, tier:"all", sort:"score", q:"" };
+
+const CARRIERS = {
+  LA:"LATAM", JJ:"LATAM", G3:"GOL", AD:"Azul", "2Z":"Voepass",
+  TP:"TAP", UX:"Air Europa", AF:"Air France", IB:"Iberia", KL:"KLM",
+  LH:"Lufthansa", LX:"Swiss", BA:"British Airways", AZ:"ITA Airways",
+  AR:"Aerolíneas Arg.", JA:"JetSMART", WJ:"JetSMART", H2:"SKY Airline",
+  AV:"Avianca", CM:"Copa Airlines", AM:"Aeromexico", AA:"American",
+  UA:"United", DL:"Delta", AC:"Air Canada", EK:"Emirates", QR:"Qatar Airways",
+  TK:"Turkish", ET:"Ethiopian", AT:"Royal Air Maroc", DT:"TAAG",
+  NK:"Spirit", F9:"Frontier", FR:"Ryanair", W6:"Wizz Air", U2:"easyJet", VY:"Vueling"
+};
+const carrier = c => CARRIERS[(c||"").toUpperCase()] || (c && c!=="?" ? c : "Cia a confirmar");
+
+function fmtBRL(n){
+  if(n == null) return "–";
+  return "R$ " + Math.round(n).toLocaleString("pt-BR");
+}
+
+function relTime(iso){
+  if(!iso) return "";
+  const d = new Date(iso), now = new Date(), s = Math.round((now-d)/1000);
+  if(isNaN(s)) return "";
+  if(s < 90) return "agora mesmo";
+  const m = Math.round(s/60); if(m < 60) return "há " + m + " min";
+  const h = Math.round(m/60); if(h < 24) return "há " + h + (h===1?" hora":" horas");
+  const dy = Math.round(h/24); return "há " + dy + (dy===1?" dia":" dias");
+}
+
+function fmtDates(dep,ret,nights){
+  if(!dep) return "datas flexíveis";
+  const M=["jan","fev","mar","abr","mai","jun","jul","ago","set","out","nov","dez"];
+  const f = s => { const [,mo,da]=s.split("-"); return da+" "+M[(+mo)-1]; };
+  let t = ret ? f(dep)+" → "+f(ret) : f(dep);
+  if(nights) t += " · "+nights+" noite"+(nights===1?"":"s");
+  return t;
+}
+
+function splitNote(city){
+  const m = (city||"").match(/^(.*?)\s*\(([^)]+)\)\s*$/);
+  if(m) return { name:m[1].trim(), note:m[2].trim() };
+  return { name:city||"", note:null };
+}
+
+function bucketize(list){
+  const lows=[], drops=[], targets=[];
+  const seen = new Set();
+  for(const d of list){
+    const key = d.origin+"-"+d.dest;
+    if(seen.has(key)) continue;
+    if(d.all_time_low){ lows.push(d); seen.add(key); }
+  }
+  for(const d of list){
+    const key = d.origin+"-"+d.dest;
+    if(seen.has(key)) continue;
+    if(d.big_drop){ drops.push(d); seen.add(key); }
+  }
+  for(const d of list){
+    const key = d.origin+"-"+d.dest;
+    if(seen.has(key)) continue;
+    if(d.below_target){ targets.push(d); seen.add(key); }
+  }
+  return [
+    { id:"low",    ico:"🏆", title:"Menor preço histórico",     items:lows },
+    { id:"drop",   ico:"🔥", title:"Queda forte vs média",      items:drops },
+    { id:"target", ico:"✅", title:"Abaixo do preço-alvo",      items:targets }
+  ];
+}
+
+function sortItems(arr){
+  const a=[...arr];
+  if(STATE.sort==="price") a.sort((x,y)=>x.price-y.price);
+  else if(STATE.sort==="date") a.sort((x,y)=>(x.departure_at||"9999").localeCompare(y.departure_at||"9999"));
+  else a.sort((x,y)=>(y.score||0)-(x.score||0));
+  return a;
+}
+
+function dealCard(d){
+  const {name,note} = splitNote(d.city);
+  const tags = [];
+  if(d.all_time_low){ const was = d.prev_lo ? ` (antes ${fmtBRL(d.prev_lo)})` : ""; tags.push(`<span class="tag low">🏆 menor histórico${was}</span>`); }
+  if(d.big_drop && d.avg){ tags.push(`<span class="tag drop">↓ média ${fmtBRL(d.avg)}</span>`); }
+  if(d.below_target){ tags.push(`<span class="tag target">alvo ${fmtBRL(d.target)}</span>`); }
+  if(note){ tags.push(`<span class="tag visa">${note}</span>`); }
+  if(d.cabin){ tags.push(`<span class="tag cabin">~só mochila/mão?</span>`); }
+  const priceSub = d.below_target ? `alvo ${fmtBRL(d.target)}` : (d.avg ? `média ${fmtBRL(d.avg)}` : "ida e volta");
+  const href = d.google_link || d.link || "#";
+  const tgt = href !== "#" ? ` target="_blank" rel="noopener"` : "";
+  const stops = d.transfers === 0 ? "direto" : (d.transfers === 1 ? "1 escala" : (d.transfers > 1 ? `${d.transfers} escalas` : ""));
+  return `<a class="deal" href="${href}"${tgt}>
+    <div class="top">
+      <div>
+        <div class="city">${name}</div>
+        <div class="route">${d.origin} <span class="ar">↔</span> ${d.dest}${stops ? ` · ${stops}` : ""}</div>
+      </div>
+      <div class="price">
+        <div class="v">${fmtBRL(d.price)}</div>
+        <div class="sub2">${priceSub}</div>
+      </div>
+    </div>
+    <div class="meta">
+      <span>${fmtDates(d.departure_at,d.return_at,d.nights)}</span>
+      <span class="sep">·</span>
+      <span>${carrier(d.airline)}</span>
+    </div>
+    <div class="tags">${tags.join("")}</div>
+  </a>`;
+}
+
+function render(){
+  const main = document.getElementById("main");
+  const D = STATE.data;
+  if(!D) return;
+
+  let pool = [];
+  if(STATE.tier==="all") pool = [...(D.domestic||[]), ...(D.international||[])];
+  else pool = [...(D[STATE.tier]||[])];
+
+  const q = STATE.q.trim().toLowerCase();
+  if(q) pool = pool.filter(d =>
+    (d.city||"").toLowerCase().includes(q) ||
+    (d.country||"").toLowerCase().includes(q) ||
+    (d.dest||"").toLowerCase().includes(q) ||
+    (d.origin||"").toLowerCase().includes(q)
+  );
+
+  const firing = pool.filter(d => d.is_deal);
+  if(firing.length===0){
+    const total = (D.domestic||[]).length + (D.international||[]).length;
+    if(total===0){
+      main.innerHTML = `<div class="state"><div class="em">⏳</div><div class="big">Aguardando a primeira varredura</div>
+        <div>Rode o workflow na aba <b>Actions</b> do GitHub (ou espere o próximo horário agendado) para encher o painel.</div></div>`;
+    } else if(q){
+      main.innerHTML = `<div class="state"><div class="em">🔍</div><div class="big">Nenhuma oferta para "${STATE.q}"</div>
+        <div>Tente outra cidade, país ou código IATA — ou veja todas as rotas na <a href="./dashboard.html" style="color:var(--amber)">tabela completa</a>.</div></div>`;
+    } else {
+      main.innerHTML = `<div class="state"><div class="em">🛫</div><div class="big">Nenhuma oferta bateu a meta nesta categoria hoje</div>
+        <div>Você ainda pode explorar todas as ${total} tarifas rastreadas na <a href="./dashboard.html" style="color:var(--amber)">tabela completa</a>.</div></div>`;
+    }
+    return;
+  }
+
+  const buckets = bucketize(firing);
+  let html = "";
+  for(const b of buckets){
+    if(!b.items.length) continue;
+    const items = sortItems(b.items);
+    html += `<section class="bucket">
+      <div class="bucket-head"><span class="ico">${b.ico}</span><h2>${b.title}</h2><span class="ln"></span><span class="n">${items.length}</span></div>
+      ${items.map(dealCard).join("")}
+    </section>`;
+  }
+  main.innerHTML = html;
+}
+
+function applyMeta(){
+  const D = STATE.data;
+  if(!D) return;
+  if(D.origins && D.origins.length) document.getElementById("origins").textContent = D.origins.join(" · ");
+  const up = document.getElementById("updated");
+  const rel = relTime(D.generated_at);
+  up.textContent = rel ? "Atualizado "+rel : (D.date ? "Varredura "+D.date : "aguardando 1ª varredura");
+}
+
+function wireControls(){
+  document.getElementById("search").addEventListener("input", e=>{ STATE.q = e.target.value; render(); });
+  document.getElementById("tierseg").addEventListener("click", e=>{
+    const b = e.target.closest("button"); if(!b) return;
+    STATE.tier = b.dataset.tier;
+    [...e.currentTarget.children].forEach(x=>x.classList.toggle("on", x===b));
+    render();
+  });
+  document.getElementById("sortseg").addEventListener("click", e=>{
+    const b = e.target.closest("button"); if(!b) return;
+    STATE.sort = b.dataset.sort;
+    [...e.currentTarget.children].forEach(x=>x.classList.toggle("on", x===b));
+    render();
+  });
+}
+
+async function load(){
+  wireControls();
+  try{
+    const res = await fetch("./deals.json?v="+Date.now(), {cache:"no-store"});
+    if(!res.ok) throw new Error("status "+res.status);
+    STATE.data = await res.json();
+    applyMeta();
+    render();
+  }catch(err){
+    document.getElementById("updated").textContent = "sem dados ainda";
+    document.getElementById("updated").classList.remove("live");
+    document.getElementById("main").innerHTML =
+      `<div class="state"><div class="em">⏳</div><div class="big">Aguardando a primeira varredura</div>
+       <div>O arquivo <code>deals.json</code> será preenchido assim que o robô rodar no GitHub Actions.</div></div>`;
+  }
+}
+load();
+</script>
+</body>
+</html>
