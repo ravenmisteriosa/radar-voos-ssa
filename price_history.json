@@ -1,0 +1,568 @@
+{
+  "SSA-AJU-rt": {
+    "series": [
+      {
+        "date": "2026-12-29",
+        "price": 1253
+      }
+    ],
+    "lo": 1253
+  },
+  "SSA-ALA-rt": {
+    "series": [
+      {
+        "date": "2026-12-29",
+        "price": 8448
+      }
+    ],
+    "lo": 8448
+  },
+  "SSA-BCN-rt": {
+    "series": [
+      {
+        "date": "2026-12-29",
+        "price": 3967
+      }
+    ],
+    "lo": 3967
+  },
+  "SSA-BEL-rt": {
+    "series": [
+      {
+        "date": "2026-12-29",
+        "price": 1587
+      }
+    ],
+    "lo": 1587
+  },
+  "SSA-BER-rt": {
+    "series": [
+      {
+        "date": "2026-12-29",
+        "price": 5329
+      }
+    ],
+    "lo": 5329
+  },
+  "SSA-BHZ-rt": {
+    "series": [
+      {
+        "date": "2026-12-29",
+        "price": 1107
+      }
+    ],
+    "lo": 1107
+  },
+  "SSA-BRA-rt": {
+    "series": [
+      {
+        "date": "2026-12-29",
+        "price": 627
+      }
+    ],
+    "lo": 627
+  },
+  "SSA-BRC-rt": {
+    "series": [
+      {
+        "date": "2026-12-29",
+        "price": 3853
+      }
+    ],
+    "lo": 3853
+  },
+  "SSA-BSB-rt": {
+    "series": [
+      {
+        "date": "2026-12-29",
+        "price": 738
+      }
+    ],
+    "lo": 738
+  },
+  "SSA-BUE-rt": {
+    "series": [
+      {
+        "date": "2026-12-29",
+        "price": 2243
+      }
+    ],
+    "lo": 2243
+  },
+  "SSA-CFB-rt": {
+    "series": [
+      {
+        "date": "2026-12-29",
+        "price": 902
+      }
+    ],
+    "lo": 902
+  },
+  "SSA-CPV-rt": {
+    "series": [
+      {
+        "date": "2026-12-29",
+        "price": 1472
+      }
+    ],
+    "lo": 1472
+  },
+  "SSA-CUN-rt": {
+    "series": [
+      {
+        "date": "2026-12-29",
+        "price": 4483
+      }
+    ],
+    "lo": 4483
+  },
+  "SSA-CWB-rt": {
+    "series": [
+      {
+        "date": "2026-12-29",
+        "price": 1328
+      }
+    ],
+    "lo": 1328
+  },
+  "SSA-DEL-rt": {
+    "series": [
+      {
+        "date": "2026-12-29",
+        "price": 8978
+      }
+    ],
+    "lo": 8978
+  },
+  "SSA-DOH-rt": {
+    "series": [
+      {
+        "date": "2026-12-29",
+        "price": 7736
+      }
+    ],
+    "lo": 7736
+  },
+  "SSA-DXB-rt": {
+    "series": [
+      {
+        "date": "2026-12-29",
+        "price": 7074
+      }
+    ],
+    "lo": 7074
+  },
+  "SSA-FLN-rt": {
+    "series": [
+      {
+        "date": "2026-12-29",
+        "price": 1033
+      }
+    ],
+    "lo": 1033
+  },
+  "SSA-FOR-rt": {
+    "series": [
+      {
+        "date": "2026-12-29",
+        "price": 703
+      }
+    ],
+    "lo": 703
+  },
+  "SSA-GOI-rt": {
+    "series": [
+      {
+        "date": "2026-12-29",
+        "price": 10627
+      }
+    ],
+    "lo": 10627
+  },
+  "SSA-GYN-rt": {
+    "series": [
+      {
+        "date": "2026-12-29",
+        "price": 1170
+      }
+    ],
+    "lo": 1170
+  },
+  "SSA-IGU-rt": {
+    "series": [
+      {
+        "date": "2026-12-29",
+        "price": 1170
+      }
+    ],
+    "lo": 1170
+  },
+  "SSA-IST-rt": {
+    "series": [
+      {
+        "date": "2026-12-29",
+        "price": 5374
+      }
+    ],
+    "lo": 5374
+  },
+  "SSA-JDO-rt": {
+    "series": [
+      {
+        "date": "2026-12-29",
+        "price": 1187
+      }
+    ],
+    "lo": 1187
+  },
+  "SSA-JOI-rt": {
+    "series": [
+      {
+        "date": "2026-12-29",
+        "price": 1304
+      }
+    ],
+    "lo": 1304
+  },
+  "SSA-JPA-rt": {
+    "series": [
+      {
+        "date": "2026-12-29",
+        "price": 1068
+      }
+    ],
+    "lo": 1068
+  },
+  "SSA-LCG-rt": {
+    "series": [
+      {
+        "date": "2026-12-29",
+        "price": 4490
+      }
+    ],
+    "lo": 4490
+  },
+  "SSA-LIS-rt": {
+    "series": [
+      {
+        "date": "2026-12-29",
+        "price": 4943
+      }
+    ],
+    "lo": 4943
+  },
+  "SSA-MAD-rt": {
+    "series": [
+      {
+        "date": "2026-12-29",
+        "price": 4208
+      }
+    ],
+    "lo": 4208
+  },
+  "SSA-MAO-rt": {
+    "series": [
+      {
+        "date": "2026-12-29",
+        "price": 1119
+      }
+    ],
+    "lo": 1119
+  },
+  "SSA-MCZ-rt": {
+    "series": [
+      {
+        "date": "2026-12-29",
+        "price": 1204
+      }
+    ],
+    "lo": 1204
+  },
+  "SSA-MDE-rt": {
+    "series": [
+      {
+        "date": "2026-12-29",
+        "price": 3192
+      }
+    ],
+    "lo": 3192
+  },
+  "SSA-MGF-rt": {
+    "series": [
+      {
+        "date": "2026-12-29",
+        "price": 1061
+      }
+    ],
+    "lo": 1061
+  },
+  "SSA-MOC-rt": {
+    "series": [
+      {
+        "date": "2026-12-29",
+        "price": 876
+      }
+    ],
+    "lo": 876
+  },
+  "SSA-MOW-rt": {
+    "series": [
+      {
+        "date": "2026-12-29",
+        "price": 8715
+      }
+    ],
+    "lo": 8715
+  },
+  "SSA-NAT-rt": {
+    "series": [
+      {
+        "date": "2026-12-29",
+        "price": 1119
+      }
+    ],
+    "lo": 1119
+  },
+  "SSA-NHA-rt": {
+    "series": [
+      {
+        "date": "2026-12-29",
+        "price": 12923
+      }
+    ],
+    "lo": 12923
+  },
+  "SSA-NVT-rt": {
+    "series": [
+      {
+        "date": "2026-12-29",
+        "price": 1187
+      }
+    ],
+    "lo": 1187
+  },
+  "SSA-ORL-rt": {
+    "series": [
+      {
+        "date": "2026-12-29",
+        "price": 6927
+      }
+    ],
+    "lo": 6927
+  },
+  "SSA-PET-rt": {
+    "series": [
+      {
+        "date": "2026-12-29",
+        "price": 1672
+      }
+    ],
+    "lo": 1672
+  },
+  "SSA-PMW-rt": {
+    "series": [
+      {
+        "date": "2026-12-29",
+        "price": 1537
+      }
+    ],
+    "lo": 1537
+  },
+  "SSA-PNZ-rt": {
+    "series": [
+      {
+        "date": "2026-12-29",
+        "price": 661
+      }
+    ],
+    "lo": 661
+  },
+  "SSA-POA-rt": {
+    "series": [
+      {
+        "date": "2026-12-29",
+        "price": 1072
+      }
+    ],
+    "lo": 1072
+  },
+  "SSA-PQC-rt": {
+    "series": [
+      {
+        "date": "2026-12-29",
+        "price": 11824
+      }
+    ],
+    "lo": 11824
+  },
+  "SSA-RAO-rt": {
+    "series": [
+      {
+        "date": "2026-12-29",
+        "price": 691
+      }
+    ],
+    "lo": 691
+  },
+  "SSA-REC-rt": {
+    "series": [
+      {
+        "date": "2026-12-29",
+        "price": 599
+      }
+    ],
+    "lo": 599
+  },
+  "SSA-RIO-rt": {
+    "series": [
+      {
+        "date": "2026-12-29",
+        "price": 718
+      }
+    ],
+    "lo": 718
+  },
+  "SSA-SAO-rt": {
+    "series": [
+      {
+        "date": "2026-12-29",
+        "price": 617
+      }
+    ],
+    "lo": 617
+  },
+  "SSA-SCL-rt": {
+    "series": [
+      {
+        "date": "2026-12-29",
+        "price": 2661
+      }
+    ],
+    "lo": 2661
+  },
+  "SSA-SDQ-rt": {
+    "series": [
+      {
+        "date": "2026-12-29",
+        "price": 4578
+      }
+    ],
+    "lo": 4578
+  },
+  "SSA-SHJ-rt": {
+    "series": [
+      {
+        "date": "2026-12-29",
+        "price": 9100
+      }
+    ],
+    "lo": 9100
+  },
+  "SSA-SJP-rt": {
+    "series": [
+      {
+        "date": "2026-12-29",
+        "price": 551
+      }
+    ],
+    "lo": 551
+  },
+  "SSA-SLZ-rt": {
+    "series": [
+      {
+        "date": "2026-12-29",
+        "price": 1309
+      }
+    ],
+    "lo": 1309
+  },
+  "SSA-SSH-rt": {
+    "series": [
+      {
+        "date": "2026-12-29",
+        "price": 6006
+      }
+    ],
+    "lo": 6006
+  },
+  "SSA-STL-rt": {
+    "series": [
+      {
+        "date": "2026-12-29",
+        "price": 7534
+      }
+    ],
+    "lo": 7534
+  },
+  "SSA-TYO-rt": {
+    "series": [
+      {
+        "date": "2026-12-29",
+        "price": 10773
+      }
+    ],
+    "lo": 10773
+  },
+  "SSA-UDI-rt": {
+    "series": [
+      {
+        "date": "2026-12-29",
+        "price": 865
+      }
+    ],
+    "lo": 865
+  },
+  "SSA-VGO-rt": {
+    "series": [
+      {
+        "date": "2026-12-29",
+        "price": 4490
+      }
+    ],
+    "lo": 4490
+  },
+  "SSA-VIX-rt": {
+    "series": [
+      {
+        "date": "2026-12-29",
+        "price": 809
+      }
+    ],
+    "lo": 809
+  },
+  "_rss_seen": [
+    "https://www.melhoresdestinos.com.br/promocao/dubai-melhor-do-mundo-qatar-passagenss-4694"
+  ],
+  "_serpapi_usage": {
+    "2026-12": 3
+  },
+  "_serpapi_cache": {
+    "2026-12-29|SSA|SJP|2027-03-24|2027-03-30": {
+      "found": true,
+      "price": 586,
+      "airline": "Gol",
+      "flight_number": "G3 2141",
+      "dep_time": "03:40",
+      "transfers": 1
+    },
+    "2026-12-29|SSA|CGH|2027-04-18|2027-04-24": {
+      "found": true,
+      "price": 680,
+      "airline": "Gol",
+      "flight_number": "G3 1627",
+      "dep_time": "07:25",
+      "transfers": 0
+    },
+    "2026-12-29|SSA|REC|2027-05-12|2027-05-17": {
+      "found": true,
+      "price": 721,
+      "airline": "Azul",
+      "flight_number": "AD 2730",
+      "dep_time": "05:55",
+      "transfers": 0
+    }
+  },
+  "_livelo_seen": [
+    "https://passageirodeprimeira.com/ultimo-dia-para-acumular-ate-380-000-pontos-ao-assinar-o-clube-livelo-premium-cpm-a-partir-de-r-2468/"
+  ]
+}
