@@ -150,7 +150,7 @@
       },
       {
         "date": "2026-12-30",
-        "price": 1491
+        "price": 1513
       }
     ],
     "lo": 1472
@@ -237,10 +237,10 @@
       },
       {
         "date": "2026-12-30",
-        "price": 631
+        "price": 641
       }
     ],
-    "lo": 631
+    "lo": 641
   },
   "SSA-GOI-rt": {
     "series": [
@@ -601,9 +601,13 @@
       {
         "date": "2026-12-29",
         "price": 4578
+      },
+      {
+        "date": "2026-12-30",
+        "price": 4413
       }
     ],
-    "lo": 4578
+    "lo": 4413
   },
   "SSA-SHJ-rt": {
     "series": [
@@ -626,10 +630,10 @@
       },
       {
         "date": "2026-12-30",
-        "price": 521
+        "price": 540
       }
     ],
-    "lo": 521
+    "lo": 540
   },
   "SSA-SLZ-rt": {
     "series": [
@@ -667,9 +671,13 @@
       {
         "date": "2026-12-29",
         "price": 10773
+      },
+      {
+        "date": "2026-12-30",
+        "price": 10620
       }
     ],
-    "lo": 10773
+    "lo": 10620
   },
   "SSA-UDI-rt": {
     "series": [
@@ -735,6 +743,46 @@
     }
   },
   "_livelo_seen": [
-    "https://passageirodeprimeira.com/ultimo-dia-para-acumular-ate-380-000-pontos-ao-assinar-o-clube-livelo-premium-cpm-a-partir-de-r-2468/"
-  ]
+    "https://passageirodeprimeira.com/ultimo-dia-para-acumular-ate-380-000-pontos-ao-assinar-o-clube-livelo-premium-cpm-a-partir-de-r-2468/",
+    "https://news.google.com/rss/articles/CBMijwFBVV95cUxPdzFZWXN2VDBqOHo1Mk0xaUF5bU9FZkE0TTU3TTVjLWJLcDh0TUs5THBra1FheDBxemtXRXRETDh1UW00UGpmWHRmdTNEN0pUTlV3dXVWRWhJa0o1aXg1OGZmQ2hGZ2RyMktTM3F2ZzFSbTgyTVZqQjUxTlQ1UF96LXZUSU5iRGxreWliaVJ1RQ?oc=5",
+    "https://news.google.com/rss/articles/CBMiugFBVV95cUxOLUZUSzZvanVlQ3BZb3Q1b2R0em1JZkNEZi1acnlORzBkTjhlM3FieGtNUldUSk93X0pKNEd1T293TzhyX0FEYmprUmhldWc4LVhJUDFmQk1kNHhkOWJOSEo0bDhFek95bTM2M3oweXlKc0xZcnh1QWNDM0RreWd1RFBJUzJ3NmdRMkNuVjVFaTZOS2xJeEV4YWdwVG5QWDNEcTdxdGZHaW5FWWRHZklCRHFCSGo5OHJfTlE?oc=5",
+    "https://news.google.com/rss/articles/CBMilAFBVV95cUxQRVlSNDgzT2NGZXp1b3JwRGtZZmlHQWZzQWVsOTRvX0tsVm5jM3AxQzhOdFl4bWpucjBfVWtIV2Jvc3c5VjV4Qy1DOTh6MkV4WXA5RTJ6VU5GendmOUZFU1RZWWRLTVJ2T1NpTVd3V2pMS0VCd0VsamttZXRoajhUcnRfYzRwaW05cm9yVmZWTmplSVpG?oc=5",
+    "https://news.google.com/rss/articles/CBMioAFBVV95cUxNU1Nqd21aNGdnb21RUTlhUU5ScGZhNV95elU0YmhIa3BWbjU1X0dVR3g4bnRfNVEzMEFBbWl4MlJGR2ZOeTAxQTNiMVpiaVdoMjlEakx2eUZUMURRQXg4a0VOaUdPNWVCTU1ObGcxcFVDb01SQ3V5dmwxeGI0cF9FaHp1RXR6YTlvTWg3S3VkTGd5Rm5UazJESVlKdjhZVU1t?oc=5",
+    "https://news.google.com/rss/articles/CBMif0FVX3lxTE9LdUV4WXpUb0xUZVRIZi0yZWNVUmlTTlVTOHphSEpvZkxIbWR4eUw3SElhUEczVHJ4MFltd2NqTVpmbXhxN05PaU4tZGdmMHQ2NTBFZjlJUVV3anVZNTNpczZPVEJBMWstMFZMbHZiWHJnTkNvUHJXSU5SemVoRXc?oc=5",
+    "https://news.google.com/rss/articles/CBMiRkFVX3lxTE9uNWM3ZjlUbHJrQzlGZ0NlbXYwNzFwMXB4SjhIak5CRTV3cXcyZjBIME11aVJERTlmc3k3SjN0ZkItRWM3eXc?oc=5",
+    "https://news.google.com/rss/articles/CBMinwFBVV95cUxQUGlmREVGVk5NZXJ2M180ZDd3SkdMRFFORXRKNWJtUkVla2tzQmxra0tGYzViSmlzRzBRWi02YlZzWVU5Z0tIN3RJNTZaM0txVVBWN3I4VTNoUnJwdXlJUVBzc0ZiRzEyWEd1V01LWmJBanNFRmI5LUVDcFFxZnRJZU5FU2NIclkyX2l4RElpdjFPWjhVZVhldzFrN3ZTcEU?oc=5",
+    "https://news.google.com/rss/articles/CBMid0FVX3lxTFB3NGRCRWJVd3phdEtuQzRuU0Y1dTJ0akZMOF9JZGlMMDFTOWs5NXFUaF9qYl9veEZUdXBqb0RJUXhKaEpOOWdHT3U3cFFiUjBMYzVobkREVmpnb0x3OVpYSFhOdlp6MVRqOEpEekxwTERMcFpkaHpn?oc=5"
+  ],
+  "_livelo_seen_titles": [
+    "acúmulo assist card desconto seguro viagem",
+    "beleza compras hope insider oferece parceiros",
+    "assinar clube partir premium receba",
+    "bradesco devolução dólar exterior gasto oferece",
+    "bradesco compras devolução dólar internacionais oferecem",
+    "bônus dinheiro enviando milheiro partir smiles",
+    "ganhe lojas oportunidade selecionadas",
+    "acumular bradesco melhor mileageplus pena united"
+  ],
+  "_sent_deals": {
+    "SSA-FOR-2027-06-16-2027-06-21": {
+      "ts": "2026-12-30T16:35:32.940259+00:00",
+      "price": 666
+    },
+    "SSA-REC-2027-05-12-2027-05-17": {
+      "ts": "2026-12-30T16:35:32.940259+00:00",
+      "price": 598
+    },
+    "SSA-SAO-2027-04-18-2027-04-24": {
+      "ts": "2026-12-30T16:35:32.940259+00:00",
+      "price": 630
+    },
+    "SSA-SJP-2027-03-24-2027-03-30": {
+      "ts": "2026-12-30T16:35:32.940259+00:00",
+      "price": 586
+    },
+    "SSA-BCN-2027-06-12-2027-06-15": {
+      "ts": "2026-12-30T16:35:34.421467+00:00",
+      "price": 4011
+    }
+  }
 }

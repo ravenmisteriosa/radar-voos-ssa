@@ -161,12 +161,17 @@ MD_RSS_MAX_AGE_DAYS = env_int("MD_RSS_MAX_AGE_DAYS", 3)
 # Upgrade 2B: Radar Livelo (transferências bonificadas, clube/pontos, viagens e lojas parceiras)
 ENABLE_LIVELO_RSS = env_bool("ENABLE_LIVELO_RSS", True)
 LIVELO_RSS_MAX_AGE_DAYS = env_int("LIVELO_RSS_MAX_AGE_DAYS", 3)
+_LIVELO_GN_QUERY = quote_plus("Livelo (promoção OR pontos OR bônus OR transferência OR clube) when:3d")
 LIVELO_RSS_FEEDS = [
+    ("Google News", f"https://news.google.com/rss/search?q={_LIVELO_GN_QUERY}&hl=pt-BR&gl=BR&ceid=BR:pt-419"),
     ("Passageiro de Primeira", "https://passageirodeprimeira.com/feed/"),
     ("Melhores Cartões", "https://www.melhorescartoes.com.br/feed"),
     ("Melhores Destinos", "https://www.melhoresdestinos.com.br/promocao/feed"),
     ("Melhores Destinos", "https://www.melhoresdestinos.com.br/feed"),
 ]
+
+# Trava anti-repetição de voos (horas): evita mandar o mesmo voo 3x no mesmo dia
+ALERT_COOLDOWN_HOURS = env_int("ALERT_COOLDOWN_HOURS", 24)
 
 # Upgrade 3: Validação AO VIVO no Google Flights via SerpAPI (opcional, grátis até 100/mês)
 SERPAPI_MAX_CHECKS_PER_RUN = env_int("SERPAPI_MAX_CHECKS_PER_RUN", 3)
@@ -1225,11 +1230,33 @@ def _classify_livelo(title: str, desc: str) -> str:
     return "🛍️ Parceiros"
 
 
+def _title_fingerprint(title: str) -> str:
+    """Normaliza palavras-chave do título para evitar enviar a mesma promo de 2 portais."""
+    cleaned = re.sub(r"[^a-z0-9à-ú\s]", " ", title.lower())
+    stop = {"para", "com", "dos", "das", "nos", "nas", "uma", "mais", "por", "ate", "até", "livelo", "pontos", "real"}
+    words = [w for w in cleaned.split() if len(w) >= 4 and w not in stop]
+    return " ".join(sorted(set(words))[:6])
+
+
+def _is_similar_seen(fp: str, seen_fps: set[str]) -> bool:
+    if not fp:
+        return False
+    w1 = set(fp.split())
+    if len(w1) < 2:
+        return fp in seen_fps
+    for prev in seen_fps:
+        w2 = set(prev.split())
+        if len(w1 & w2) >= max(2, min(len(w1), len(w2)) - 1):
+            return True
+    return False
+
+
 def fetch_livelo_promos(history: dict, today_iso: str, exclude_links: set[str] | None = None) -> list[dict]:
-    """Monitora promoções da Livelo nos principais feeds brasileiros de milhas e pontos."""
+    """Monitora promoções da Livelo nos principais feeds brasileiros + Google News RSS."""
     if not ENABLE_LIVELO_RSS:
         return []
     seen = set(history.get("_livelo_seen", []))
+    seen_fps = set(history.get("_livelo_seen_titles", []))
     excluded = exclude_links or set()
     today_dt = date.fromisoformat(today_iso)
     promos: list[dict] = []
@@ -1245,13 +1272,27 @@ def fetch_livelo_promos(history: dict, today_iso: str, exclude_links: set[str] |
             print(f"  ! erro ao ler feed Livelo ({source_name}): {e}", file=sys.stderr)
             continue
 
-        for it in root.findall(".//item")[:35]:
-            title = _strip_html(it.findtext("title") or "")
+        for it in root.findall(".//item")[:40]:
+            raw_title = _strip_html(it.findtext("title") or "")
             link = (it.findtext("link") or "").strip()
             desc = _strip_html(it.findtext("description") or "")
             pub_raw = (it.findtext("pubDate") or "").strip()
-            if not title or not link or link in seen or link in excluded or link in seen_this_run:
+            if not raw_title or not link or link in seen or link in excluded or link in seen_this_run:
                 continue
+
+            # No Google News, separa "Título da notícia - Nome do Portal"
+            display_source = source_name
+            title = raw_title
+            if source_name == "Google News":
+                src_el = it.find("source")
+                if src_el is not None and src_el.text:
+                    display_source = src_el.text.strip()
+                    suffix = f" - {display_source}"
+                    if title.endswith(suffix):
+                        title = title[: -len(suffix)].strip()
+                elif " - " in title:
+                    parts = title.rsplit(" - ", 1)
+                    title, display_source = parts[0].strip(), parts[1].strip()
 
             if "livelo" not in f"{title} {desc}".lower():
                 continue
@@ -1266,11 +1307,16 @@ def fetch_livelo_promos(history: dict, today_iso: str, exclude_links: set[str] |
                 except Exception:  # noqa: BLE001
                     pass
 
+            fp = _title_fingerprint(title)
+            if _is_similar_seen(fp, seen_fps):
+                continue
+
             seen_this_run.add(link)
+            seen_fps.add(fp)
             promos.append({
                 "title": title,
                 "link": link,
-                "source": source_name,
+                "source": display_source,
                 "pub": pub_label,
                 "category": _classify_livelo(title, desc),
             })
@@ -1278,6 +1324,7 @@ def fetch_livelo_promos(history: dict, today_iso: str, exclude_links: set[str] |
     if promos:
         updated_seen = list(history.get("_livelo_seen", [])) + [p["link"] for p in promos]
         history["_livelo_seen"] = updated_seen[-300:]
+        history["_livelo_seen_titles"] = list(seen_fps)[-200:]
     return promos
 
 
@@ -1411,6 +1458,58 @@ def verify_deals_with_serpapi(deals: list[dict], history: dict, today_iso: str, 
                 f"  [serpapi] {d['origin']}->{airport} CONFIRMADO AO VIVO: {fmt_price(live_price)} "
                 f"(cache era {fmt_price(old_price)})"
             )
+
+
+def filter_fresh_flight_alerts(deals: list[dict], history: dict) -> list[dict]:
+    """Trava anti-repetição: não reenvia o mesmo voo/datas nas últimas ALERT_COOLDOWN_HOURS
+    a menos que o preço caia >= 5% em relação ao que já foi enviado."""
+    if ALERT_COOLDOWN_HOURS <= 0:
+        return deals
+    now = datetime.now(timezone.utc)
+    sent_map: dict = history.setdefault("_sent_deals", {})
+    # Limpa registros antigos (>7 dias) para não inchar price_history.json
+    for k in list(sent_map.keys()):
+        try:
+            old_ts = datetime.fromisoformat(sent_map[k]["ts"])
+            if (now - old_ts).total_seconds() > 7 * 86400:
+                sent_map.pop(k, None)
+        except Exception:  # noqa: BLE001
+            sent_map.pop(k, None)
+
+    out = []
+    for d in deals:
+        if not d.get("is_deal"):
+            out.append(d)
+            continue
+        sig = f"{d['origin']}-{d['dest']}-{d.get('departure_at','')}-{d.get('return_at','')}"
+        prev = sent_map.get(sig)
+        if prev:
+            try:
+                age_h = (now - datetime.fromisoformat(prev["ts"])).total_seconds() / 3600
+                prev_price = prev.get("price", 0)
+                if age_h < ALERT_COOLDOWN_HOURS and d["price"] >= prev_price * 0.95:
+                    print(
+                        f"  [anti-repetição] {d['origin']}->{d['dest']} ({fmt_price(d['price'])}) "
+                        f"já enviado há {age_h:.1f}h — pulando duplicata."
+                    )
+                    copy_d = dict(d)
+                    copy_d["is_deal"] = False
+                    out.append(copy_d)
+                    continue
+            except Exception:  # noqa: BLE001
+                pass
+        out.append(d)
+    return out
+
+
+def mark_sent_flight_alerts(deals: list[dict], history: dict) -> None:
+    now_iso = datetime.now(timezone.utc).isoformat()
+    sent_map: dict = history.setdefault("_sent_deals", {})
+    for d in deals:
+        if not d.get("is_deal"):
+            continue
+        sig = f"{d['origin']}-{d['dest']}-{d.get('departure_at','')}-{d.get('return_at','')}"
+        sent_map[sig] = {"ts": now_iso, "price": d["price"]}
 
 
 def _mode_label() -> str:
@@ -1560,20 +1659,19 @@ def main(argv: list[str] | None = None) -> int:
         )
         return 0
 
-    if not dry_run:
-        save_history(history)
-        if total_found > 0:
-            write_site_data(domestic_deals, international_deals, list(ORIGINS))
+    # Aplica trava anti-repetição apenas para o envio no Telegram (painel HTML mantém todas)
+    dom_to_send = filter_fresh_flight_alerts(domestic_deals, history)
+    int_to_send = filter_fresh_flight_alerts(international_deals, history)
 
     mode = _mode_label()
     dash_line = f'\n📊 <a href="{DASHBOARD_URL}">Abrir painel completo</a>' if DASHBOARD_URL else ""
 
     dom_digest = build_digest(
-        domestic_deals,
+        dom_to_send,
         f"<b>🇧🇷 Radar Brasil ({'/'.join(ORIGINS)}) — {today_disp}</b>{mode}{dash_line}",
     )
     int_digest = build_digest(
-        international_deals,
+        int_to_send,
         f"<b>🌍 Radar Internacional ({'/'.join(ORIGINS)}) — {today_disp}</b>{mode}{dash_line}",
     )
     watch_digest = build_watchlist_digest(domestic_deals + international_deals, today)
@@ -1583,9 +1681,11 @@ def main(argv: list[str] | None = None) -> int:
     sent = 0
     if dom_digest:
         send_telegram(dom_digest, bot_token, chat_id, dry_run=dry_run)
+        mark_sent_flight_alerts(dom_to_send, history)
         sent += 1
     if int_digest:
         send_telegram(int_digest, bot_token, chat_id, dry_run=dry_run)
+        mark_sent_flight_alerts(int_to_send, history)
         sent += 1
     if rss_digest:
         send_telegram(rss_digest, bot_token, chat_id, dry_run=dry_run)
@@ -1597,7 +1697,12 @@ def main(argv: list[str] | None = None) -> int:
         send_telegram(watch_digest, bot_token, chat_id, dry_run=dry_run)
         sent += 1
 
-    heartbeat_on = env_bool("HEARTBEAT", True)
+    if not dry_run:
+        save_history(history)
+        if total_found > 0:
+            write_site_data(domestic_deals, international_deals, list(ORIGINS))
+
+    heartbeat_on = env_bool("HEARTBEAT", False)
     if heartbeat_on and not dom_digest and not int_digest and not rss_digest and not livelo_digest:
         cheapest_dom = min(domestic_deals, key=lambda d: d["price"], default=None)
         cheapest_int = min(international_deals, key=lambda d: d["price"], default=None)
