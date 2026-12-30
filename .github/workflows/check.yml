@@ -3,7 +3,7 @@ name: Radar de Voos SSA
 on:
   schedule:
     # 11:00 e 23:00 UTC = 08:00 e 20:00 no horário de Brasília (BRT, UTC-3)
-    - cron: "0 11,23 * * *"
+    - cron: "0 11,17, 21 * * *"
   workflow_dispatch: {} # permite rodar manualmente pela aba Actions
 
 permissions:
