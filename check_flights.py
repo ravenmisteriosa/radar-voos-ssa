@@ -151,7 +151,18 @@ DOMESTIC_DIRECT_ONLY = env_bool("DOMESTIC_DIRECT", False)
 MAX_DEALS_PER_DIGEST = env_int("MAX_DEALS_PER_DIGEST", 20)
 
 # Upgrade 1: Filtro de frescor de cotação (dias). 0 = desativado.
-MAX_QUOTE_AGE_DAYS = env_int("MAX_QUOTE_AGE_DAYS", 2)
+# Como a SerpAPI valida ao vivo, 4 dias amplia bem a variedade de destinos sem perder precisão.
+MAX_QUOTE_AGE_DAYS = env_int("MAX_QUOTE_AGE_DAYS", 4)
+
+# Selo especial para passagens super baratas (casa dos R$ 300–450 ida e volta)
+ULTRA_CHEAP_BRL = env_int("ULTRA_CHEAP_BRL", 450)
+
+# Vitrine Rotativa: garante variedade diária de destinos diferentes (sem repetir por 3 dias)
+ROTATING_SHOWCASE = env_bool("ROTATING_SHOWCASE", True)
+SHOWCASE_PER_TIER = env_int("SHOWCASE_PER_TIER", 5)
+ROTATION_COOLDOWN_DAYS = env_int("ROTATION_COOLDOWN_DAYS", 3)
+SHOWCASE_MAX_DOMESTIC_BRL = env_int("SHOWCASE_MAX_DOMESTIC_BRL", 1350)
+SHOWCASE_MAX_INTERNATIONAL_BRL = env_int("SHOWCASE_MAX_INTERNATIONAL_BRL", 5500)
 
 # Upgrade 2: Feed RSS oficial do Melhores Destinos (promoções de voos BR/SSA)
 ENABLE_MD_RSS = env_bool("ENABLE_MD_RSS", True)
@@ -225,6 +236,7 @@ DOMESTIC_TARGETS: dict[str, tuple[str, int]] = {
     # --- Bahia & Nordeste ---
     "BPS": ("Porto Seguro", 620),
     "IOS": ("Ilhéus", 580),
+    "LEC": ("Lençóis (Chapada Diamantina)", 620),
     "VDC": ("Vitória da Conquista", 580),
     "BRA": ("Barreiras", 620),
     "PNZ": ("Petrolina", 650),
@@ -236,7 +248,7 @@ DOMESTIC_TARGETS: dict[str, tuple[str, int]] = {
     "FOR": ("Fortaleza", 720),
     "JJD": ("Jericoacoara", 880),
     "THE": ("Teresina", 780),
-    "SLZ": ("São Luís", 850),
+    "SLZ": ("São Luís (Lençóis Maranhenses)", 850),
     "FEN": ("Fernando de Noronha", 1350),
     # --- Sudeste ---
     "SAO": ("São Paulo", 650),
@@ -249,7 +261,7 @@ DOMESTIC_TARGETS: dict[str, tuple[str, int]] = {
     "BHZ": ("Belo Horizonte", 720),
     "CNF": ("Belo Horizonte (Confins)", 720),
     "VIX": ("Vitória", 750),
-    "CFB": ("Cabo Frio", 820),
+    "CFB": ("Cabo Frio / Arraial do Cabo", 820),
     "SJP": ("São José do Rio Preto", 650),
     "RAO": ("Ribeirão Preto", 680),
     "UDI": ("Uberlândia", 780),
@@ -257,19 +269,31 @@ DOMESTIC_TARGETS: dict[str, tuple[str, int]] = {
     "BSB": ("Brasília", 750),
     "GYN": ("Goiânia", 850),
     "CGB": ("Cuiabá", 920),
-    "CGR": ("Campo Grande", 920),
+    "CGR": ("Campo Grande (Bonito)", 920),
     # --- Sul ---
     "CWB": ("Curitiba", 880),
     "FLN": ("Florianópolis", 950),
     "NVT": ("Navegantes / Baln. Camboriú", 950),
-    "POA": ("Porto Alegre", 980),
+    "POA": ("Porto Alegre (Gramado)", 980),
     "IGU": ("Foz do Iguaçu", 980),
     # --- Norte ---
     "BEL": ("Belém", 950),
     "MAO": ("Manaus", 1050),
-    "PMW": ("Palmas", 920),
-    "STM": ("Santarém / Alter do Chão", 1050),
+    "PMW": ("Palmas (Jalapão)", 920),
+    "STM": ("Santarém (Alter do Chão)", 1050),
 }
+
+# Destinos prioritários consultados de forma dedicada se não vierem na busca aberta
+PRIORITY_DESTINATIONS: tuple[str, ...] = (
+    # Brasil (baratos, praias, natureza e grandes capitais)
+    "BPS", "IOS", "LEC", "AJU", "MCZ", "REC", "JPA", "NAT", "FOR", "JJD",
+    "SLZ", "FEN", "FLN", "NVT", "POA", "CWB", "IGU", "MAO", "PMW", "STM",
+    "BEL", "RIO", "SAO", "BHZ", "BSB", "CFB", "CGR",
+    # Colômbia, América do Sul, Caribe, EUA e Europa
+    "BOG", "CTG", "MDE", "ADZ", "SCL", "MVD", "BUE", "BRC", "MDZ", "LIM",
+    "CUZ", "CUN", "PUJ", "AUA", "CUR", "PTY", "NYC", "MIA", "ORL",
+    "LIS", "OPO", "MAD", "BCN", "PAR", "ROM", "LON", "AMS", "CPT", "DXB",
+)
 
 INTERNATIONAL_TARGETS: dict[str, tuple[str, int]] = {
     # --- América do Sul (sem visto / Mercosul) ---
@@ -772,12 +796,15 @@ def collect_open_radar(origin: str, token: str) -> dict[str, list[dict]]:
     ingest(items_v2, "v2-latest")
     time.sleep(_pacing_seconds)
 
-    # 5. Se o usuário definiu FOCUS ou WATCHLIST, faz consulta dedicada pra garantir dados
-    extra_targets = (FOCUS | set(WATCHLIST)) - set(by_dest.keys())
+    # 5. Consulta dedicada para destinos prioritários + FOCUS/WATCHLIST que faltaram na busca aberta
+    priority_pool = set(PRIORITY_DESTINATIONS) if not FOCUS else set()
+    extra_targets = (priority_pool | FOCUS | set(WATCHLIST)) - set(by_dest.keys())
+    if extra_targets:
+        print(f"  [busca dedicada] consultando {len(extra_targets)} destino(s) prioritário(s) extra(s)...")
     for dest in sorted(extra_targets):
         items_d = _api_get(
             API_V3,
-            {**base_v3, "destination": dest, "unique": "false", "limit": 30},
+            {**base_v3, "destination": dest, "unique": "false", "limit": 20},
             token,
             f"{origin}->{dest} dedicado",
         )
@@ -906,6 +933,8 @@ def fmt_deal(d: dict) -> str:
         when += f" · {nights} noite{'s' if nights != 1 else ''}"
 
     tag = ""
+    if price <= ULTRA_CHEAP_BRL:
+        tag += " ⚡ SUPER BARATO"
     if d.get("all_time_low"):
         lo = d.get("prev_lo")
         tag += " 🏆 recorde" + (f" (antes {fmt_price(lo)})" if lo else "")
@@ -951,40 +980,62 @@ def fmt_deal(d: dict) -> str:
 
 
 def build_digest(deals: list[dict], header: str) -> str | None:
-    firing = [d for d in deals if d.get("is_deal")]
+    firing = [d for d in deals if d.get("is_deal") or d.get("is_showcase")]
     if not firing:
         return None
 
+    real_deals = [d for d in firing if d.get("is_deal")]
+
+    ultra = sorted(
+        [d for d in real_deals if d["price"] <= ULTRA_CHEAP_BRL],
+        key=lambda d: d["price"],
+    )
+    ultra_keys = {(d["origin"], d["dest"]) for d in ultra}
+
     lows = sorted(
-        [d for d in firing if d.get("all_time_low")],
+        [d for d in real_deals if d.get("all_time_low") and (d["origin"], d["dest"]) not in ultra_keys],
         key=lambda d: d["score"],
         reverse=True,
     )
-    low_keys = {(d["origin"], d["dest"]) for d in lows}
+    low_keys = ultra_keys | {(d["origin"], d["dest"]) for d in lows}
 
     big = sorted(
-        [d for d in firing if d["big_drop"] and (d["origin"], d["dest"]) not in low_keys],
+        [d for d in real_deals if d["big_drop"] and (d["origin"], d["dest"]) not in low_keys],
         key=lambda d: d["score"],
         reverse=True,
     )
     big_keys = low_keys | {(d["origin"], d["dest"]) for d in big}
 
     cheap = sorted(
-        [d for d in firing if d["below_target"] and (d["origin"], d["dest"]) not in big_keys],
+        [d for d in real_deals if d["below_target"] and (d["origin"], d["dest"]) not in big_keys],
         key=lambda d: d["score"],
         reverse=True,
+    )
+    cheap_keys = big_keys | {(d["origin"], d["dest"]) for d in cheap}
+
+    showcase = sorted(
+        [d for d in firing if d.get("is_showcase") and (d["origin"], d["dest"]) not in cheap_keys],
+        key=lambda d: d["price"],
     )
 
     # Limita a quantidade máxima por mensagem mantendo as melhores ofertas no topo
     remaining = MAX_DEALS_PER_DIGEST
-    lows = lows[:remaining]
+    ultra = ultra[:remaining]
+    remaining -= len(ultra)
+    lows = lows[:max(0, remaining)]
     remaining -= len(lows)
     big = big[:max(0, remaining)]
     remaining -= len(big)
     cheap = cheap[:max(0, remaining)]
-    hidden_count = len(firing) - (len(lows) + len(big) + len(cheap))
+    remaining -= len(cheap)
+    showcase = showcase[:max(0, remaining)]
+    hidden_count = len(firing) - (len(ultra) + len(lows) + len(big) + len(cheap) + len(showcase))
 
     lines = [header, ""]
+    if ultra:
+        lines.append(f"⚡ <b>Achados relâmpago (até {fmt_price(ULTRA_CHEAP_BRL)})</b>")
+        lines.append("")
+        lines += ["\n".join([fmt_deal(d), "", "<code>──────────</code>", ""]) for d in ultra]
     if lows:
         lines.append("🏆 <b>Menor preço histórico</b>")
         lines.append("")
@@ -997,11 +1048,15 @@ def build_digest(deals: list[dict], header: str) -> str | None:
         lines.append("✅ <b>Abaixo do preço-alvo</b>")
         lines.append("")
         lines += ["\n".join([fmt_deal(d), "", "<code>──────────</code>", ""]) for d in cheap]
+    if showcase:
+        lines.append("🧭 <b>Vitrine do dia (destinos variados)</b>")
+        lines.append("")
+        lines += ["\n".join([fmt_deal(d), "", "<code>──────────</code>", ""]) for d in showcase]
 
     if hidden_count > 0:
         lines.append(f"<i>+ {hidden_count} outra(s) oferta(s) no painel completo.</i>")
 
-    shown = lows + big + cheap
+    shown = ultra + lows + big + cheap + showcase
     if any((d["airline"] or "").upper() in _ULTRA_LOW_COST_CARRIERS for d in shown):
         lines.append(
             "<i>~só mochila/mão? = companhia ultra low-cost. "
@@ -1447,6 +1502,8 @@ def verify_deals_with_serpapi(deals: list[dict], history: dict, today_iso: str, 
         max_ok = d["target"] * (1 + SERPAPI_TOLERANCE_PCT)
         if SERPAPI_STRICT and live_price > max_ok and not d.get("big_drop"):
             d["is_deal"] = False
+            d["below_target"] = False
+            d["serpapi_rejected"] = True
             print(
                 f"  [serpapi] {d['origin']}->{airport} descartado: cache era {fmt_price(old_price)}, "
                 f"mas AO VIVO está {fmt_price(live_price)} (acima do alvo {fmt_price(d['target'])})"
@@ -1505,11 +1562,77 @@ def filter_fresh_flight_alerts(deals: list[dict], history: dict) -> list[dict]:
 def mark_sent_flight_alerts(deals: list[dict], history: dict) -> None:
     now_iso = datetime.now(timezone.utc).isoformat()
     sent_map: dict = history.setdefault("_sent_deals", {})
+    rot_map: dict = history.setdefault("_rotation_sent", {})
     for d in deals:
-        if not d.get("is_deal"):
+        if not (d.get("is_deal") or d.get("is_showcase")):
             continue
         sig = f"{d['origin']}-{d['dest']}-{d.get('departure_at','')}-{d.get('return_at','')}"
         sent_map[sig] = {"ts": now_iso, "price": d["price"]}
+        rot_map[d["dest"]] = now_iso
+
+
+def apply_rotating_showcase(deals: list[dict], tier_name: str, history: dict, today_iso: str) -> list[dict]:
+    """Completa a vitrine diária com destinos variados que NÃO foram enviados nos últimos
+    ROTATION_COOLDOWN_DAYS dias (roda 1x por dia para manter variedade sem spam)."""
+    if not ROTATING_SHOWCASE:
+        return deals
+    last_dates = history.get("_showcase_last_date", {})
+    if isinstance(last_dates, str):
+        last_dates = {}
+    if last_dates.get(tier_name) == today_iso:
+        return deals
+
+    already_firing = [d for d in deals if d.get("is_deal")]
+    slots = max(0, SHOWCASE_PER_TIER - len(already_firing))
+    if slots == 0:
+        return deals
+
+    now = datetime.now(timezone.utc)
+    rot_map: dict = history.get("_rotation_sent", {})
+    sent_map: dict = history.get("_sent_deals", {})
+    recently_sent_dests = set()
+    for sig, meta in sent_map.items():
+        try:
+            if (now - datetime.fromisoformat(meta["ts"])).total_seconds() < ROTATION_COOLDOWN_DAYS * 86400:
+                parts = sig.split("-")
+                if len(parts) >= 2:
+                    recently_sent_dests.add(parts[1])
+        except Exception:  # noqa: BLE001
+            pass
+
+    max_price = SHOWCASE_MAX_DOMESTIC_BRL if tier_name == "domestic" else SHOWCASE_MAX_INTERNATIONAL_BRL
+    priority_set = set(PRIORITY_DESTINATIONS)
+    firing_dests = {d["dest"] for d in already_firing} | recently_sent_dests
+
+    candidates = []
+    for d in deals:
+        if d.get("is_deal") or d.get("serpapi_rejected") or d["dest"] in firing_dests or d["price"] > max_price:
+            continue
+        last_ts = rot_map.get(d["dest"])
+        if last_ts:
+            try:
+                if (now - datetime.fromisoformat(last_ts)).total_seconds() < ROTATION_COOLDOWN_DAYS * 86400:
+                    continue
+            except Exception:  # noqa: BLE001
+                pass
+        # Prioriza destinos desejados (Colômbia, San Andrés, Manaus, Jalapão, FLN, BPS, NYC, SCL, MVD...) e melhores preços
+        is_prio = 0 if d["dest"] in priority_set else 1
+        candidates.append((is_prio, d["price"] / max(d["target"], 1), d["price"], d))
+
+    candidates.sort(key=lambda x: (x[0], x[1], x[2]))
+    chosen_dests = {c[3]["dest"] for c in candidates[:slots]}
+    if not chosen_dests:
+        return deals
+
+    out = []
+    for d in deals:
+        if d["dest"] in chosen_dests:
+            copy_d = dict(d)
+            copy_d["is_showcase"] = True
+            out.append(copy_d)
+        else:
+            out.append(d)
+    return out
 
 
 def _mode_label() -> str:
@@ -1659,9 +1782,9 @@ def main(argv: list[str] | None = None) -> int:
         )
         return 0
 
-    # Aplica trava anti-repetição apenas para o envio no Telegram (painel HTML mantém todas)
-    dom_to_send = filter_fresh_flight_alerts(domestic_deals, history)
-    int_to_send = filter_fresh_flight_alerts(international_deals, history)
+    # Aplica trava anti-repetição + Vitrine Rotativa (destinos variados 1x/dia, sem repetir por 3 dias)
+    dom_to_send = apply_rotating_showcase(filter_fresh_flight_alerts(domestic_deals, history), "domestic", history, today)
+    int_to_send = apply_rotating_showcase(filter_fresh_flight_alerts(international_deals, history), "international", history, today)
 
     mode = _mode_label()
     dash_line = f'\n📊 <a href="{DASHBOARD_URL}">Abrir painel completo</a>' if DASHBOARD_URL else ""
@@ -1682,10 +1805,14 @@ def main(argv: list[str] | None = None) -> int:
     if dom_digest:
         send_telegram(dom_digest, bot_token, chat_id, dry_run=dry_run)
         mark_sent_flight_alerts(dom_to_send, history)
+        if any(d.get("is_showcase") for d in dom_to_send):
+            history.setdefault("_showcase_last_date", {})["domestic"] = today
         sent += 1
     if int_digest:
         send_telegram(int_digest, bot_token, chat_id, dry_run=dry_run)
         mark_sent_flight_alerts(int_to_send, history)
+        if any(d.get("is_showcase") for d in int_to_send):
+            history.setdefault("_showcase_last_date", {})["international"] = today
         sent += 1
     if rss_digest:
         send_telegram(rss_digest, bot_token, chat_id, dry_run=dry_run)
