@@ -8,6 +8,10 @@
       {
         "date": "2026-12-30",
         "price": 1267
+      },
+      {
+        "date": "2026-12-31",
+        "price": 1267
       }
     ],
     "lo": 1253
@@ -21,6 +25,10 @@
       {
         "date": "2026-12-30",
         "price": 8128
+      },
+      {
+        "date": "2026-12-31",
+        "price": 8169
       }
     ],
     "lo": 8128
@@ -34,6 +42,10 @@
       {
         "date": "2026-12-30",
         "price": 4011
+      },
+      {
+        "date": "2026-12-31",
+        "price": 4031
       }
     ],
     "lo": 3967
@@ -46,6 +58,10 @@
       },
       {
         "date": "2026-12-30",
+        "price": 1888
+      },
+      {
+        "date": "2026-12-31",
         "price": 1888
       }
     ],
@@ -60,9 +76,13 @@
       {
         "date": "2026-12-30",
         "price": 5444
+      },
+      {
+        "date": "2026-12-31",
+        "price": 4675
       }
     ],
-    "lo": 5329
+    "lo": 4675
   },
   "SSA-BHZ-rt": {
     "series": [
@@ -73,9 +93,13 @@
       {
         "date": "2026-12-30",
         "price": 1216
+      },
+      {
+        "date": "2026-12-31",
+        "price": 1041
       }
     ],
-    "lo": 1107
+    "lo": 1041
   },
   "SSA-BRA-rt": {
     "series": [
@@ -86,6 +110,10 @@
       {
         "date": "2026-12-30",
         "price": 638
+      },
+      {
+        "date": "2026-12-31",
+        "price": 641
       }
     ],
     "lo": 627
@@ -98,6 +126,10 @@
       },
       {
         "date": "2026-12-30",
+        "price": 3869
+      },
+      {
+        "date": "2026-12-31",
         "price": 3869
       }
     ],
@@ -112,6 +144,10 @@
       {
         "date": "2026-12-30",
         "price": 876
+      },
+      {
+        "date": "2026-12-31",
+        "price": 835
       }
     ],
     "lo": 738
@@ -125,6 +161,10 @@
       {
         "date": "2026-12-30",
         "price": 2483
+      },
+      {
+        "date": "2026-12-31",
+        "price": 2243
       }
     ],
     "lo": 2243
@@ -138,6 +178,10 @@
       {
         "date": "2026-12-30",
         "price": 998
+      },
+      {
+        "date": "2026-12-31",
+        "price": 1003
       }
     ],
     "lo": 902
@@ -151,6 +195,10 @@
       {
         "date": "2026-12-30",
         "price": 1513
+      },
+      {
+        "date": "2026-12-31",
+        "price": 1498
       }
     ],
     "lo": 1472
@@ -164,9 +212,13 @@
       {
         "date": "2026-12-30",
         "price": 4332
+      },
+      {
+        "date": "2026-12-31",
+        "price": 3153
       }
     ],
-    "lo": 4332
+    "lo": 3153
   },
   "SSA-CWB-rt": {
     "series": [
@@ -176,6 +228,10 @@
       },
       {
         "date": "2026-12-30",
+        "price": 1333
+      },
+      {
+        "date": "2026-12-31",
         "price": 1333
       }
     ],
@@ -190,6 +246,10 @@
       {
         "date": "2026-12-30",
         "price": 8945
+      },
+      {
+        "date": "2026-12-31",
+        "price": 8989
       }
     ],
     "lo": 8945
@@ -202,6 +262,10 @@
       },
       {
         "date": "2026-12-30",
+        "price": 7768
+      },
+      {
+        "date": "2026-12-31",
         "price": 7768
       }
     ],
@@ -216,6 +280,10 @@
       {
         "date": "2026-12-30",
         "price": 7103
+      },
+      {
+        "date": "2026-12-31",
+        "price": 7103
       }
     ],
     "lo": 7074
@@ -225,6 +293,10 @@
       {
         "date": "2026-12-29",
         "price": 1033
+      },
+      {
+        "date": "2026-12-31",
+        "price": 1225
       }
     ],
     "lo": 1033
@@ -238,9 +310,13 @@
       {
         "date": "2026-12-30",
         "price": 641
+      },
+      {
+        "date": "2026-12-31",
+        "price": 635
       }
     ],
-    "lo": 641
+    "lo": 635
   },
   "SSA-GOI-rt": {
     "series": [
@@ -250,6 +326,10 @@
       },
       {
         "date": "2026-12-30",
+        "price": 10670
+      },
+      {
+        "date": "2026-12-31",
         "price": 10670
       }
     ],
@@ -264,6 +344,10 @@
       {
         "date": "2026-12-30",
         "price": 1161
+      },
+      {
+        "date": "2026-12-31",
+        "price": 1167
       }
     ],
     "lo": 1161
@@ -277,6 +361,10 @@
       {
         "date": "2026-12-30",
         "price": 1184
+      },
+      {
+        "date": "2026-12-31",
+        "price": 1190
       }
     ],
     "lo": 1170
@@ -299,6 +387,10 @@
       {
         "date": "2026-12-30",
         "price": 1184
+      },
+      {
+        "date": "2026-12-31",
+        "price": 1190
       }
     ],
     "lo": 1184
@@ -317,6 +409,10 @@
       {
         "date": "2026-12-29",
         "price": 1068
+      },
+      {
+        "date": "2026-12-31",
+        "price": 1537
       }
     ],
     "lo": 1068
@@ -329,6 +425,10 @@
       },
       {
         "date": "2026-12-30",
+        "price": 4509
+      },
+      {
+        "date": "2026-12-31",
         "price": 4509
       }
     ],
@@ -343,6 +443,10 @@
       {
         "date": "2026-12-30",
         "price": 5052
+      },
+      {
+        "date": "2026-12-31",
+        "price": 5052
       }
     ],
     "lo": 4943
@@ -356,6 +460,10 @@
       {
         "date": "2026-12-30",
         "price": 4284
+      },
+      {
+        "date": "2026-12-31",
+        "price": 4305
       }
     ],
     "lo": 4208
@@ -378,6 +486,10 @@
       {
         "date": "2026-12-30",
         "price": 1127
+      },
+      {
+        "date": "2026-12-31",
+        "price": 1133
       }
     ],
     "lo": 1127
@@ -391,6 +503,10 @@
       {
         "date": "2026-12-30",
         "price": 3092
+      },
+      {
+        "date": "2026-12-31",
+        "price": 3107
       }
     ],
     "lo": 3092
@@ -413,6 +529,10 @@
       {
         "date": "2026-12-30",
         "price": 879
+      },
+      {
+        "date": "2026-12-31",
+        "price": 879
       }
     ],
     "lo": 876
@@ -426,6 +546,10 @@
       {
         "date": "2026-12-30",
         "price": 8384
+      },
+      {
+        "date": "2026-12-31",
+        "price": 8425
       }
     ],
     "lo": 8384
@@ -439,6 +563,10 @@
       {
         "date": "2026-12-30",
         "price": 1149
+      },
+      {
+        "date": "2026-12-31",
+        "price": 1155
       }
     ],
     "lo": 1119
@@ -451,6 +579,10 @@
       },
       {
         "date": "2026-12-30",
+        "price": 12976
+      },
+      {
+        "date": "2026-12-31",
         "price": 12976
       }
     ],
@@ -465,6 +597,10 @@
       {
         "date": "2026-12-30",
         "price": 1181
+      },
+      {
+        "date": "2026-12-31",
+        "price": 1187
       }
     ],
     "lo": 1181
@@ -478,6 +614,10 @@
       {
         "date": "2026-12-30",
         "price": 6904
+      },
+      {
+        "date": "2026-12-31",
+        "price": 6938
       }
     ],
     "lo": 6904
@@ -491,6 +631,10 @@
       {
         "date": "2026-12-30",
         "price": 1661
+      },
+      {
+        "date": "2026-12-31",
+        "price": 1669
       }
     ],
     "lo": 1661
@@ -513,6 +657,10 @@
       {
         "date": "2026-12-30",
         "price": 661
+      },
+      {
+        "date": "2026-12-31",
+        "price": 665
       }
     ],
     "lo": 661
@@ -534,6 +682,10 @@
       },
       {
         "date": "2026-12-30",
+        "price": 11873
+      },
+      {
+        "date": "2026-12-31",
         "price": 11873
       }
     ],
@@ -557,6 +709,10 @@
       {
         "date": "2026-12-30",
         "price": 598
+      },
+      {
+        "date": "2026-12-31",
+        "price": 601
       }
     ],
     "lo": 598
@@ -570,6 +726,10 @@
       {
         "date": "2026-12-30",
         "price": 802
+      },
+      {
+        "date": "2026-12-31",
+        "price": 723
       }
     ],
     "lo": 718
@@ -582,6 +742,10 @@
       },
       {
         "date": "2026-12-30",
+        "price": 619
+      },
+      {
+        "date": "2026-12-31",
         "price": 619
       }
     ],
@@ -618,6 +782,10 @@
       {
         "date": "2026-12-30",
         "price": 9137
+      },
+      {
+        "date": "2026-12-31",
+        "price": 9137
       }
     ],
     "lo": 9100
@@ -631,6 +799,10 @@
       {
         "date": "2026-12-30",
         "price": 540
+      },
+      {
+        "date": "2026-12-31",
+        "price": 543
       }
     ],
     "lo": 540
@@ -652,6 +824,10 @@
       },
       {
         "date": "2026-12-30",
+        "price": 6031
+      },
+      {
+        "date": "2026-12-31",
         "price": 6031
       }
     ],
@@ -697,6 +873,10 @@
       {
         "date": "2026-12-30",
         "price": 4509
+      },
+      {
+        "date": "2026-12-31",
+        "price": 4509
       }
     ],
     "lo": 4490
@@ -714,31 +894,31 @@
     "https://www.melhoresdestinos.com.br/promocao/dubai-melhor-do-mundo-qatar-passagenss-4694"
   ],
   "_serpapi_usage": {
-    "2026-12": 6
+    "2026-12": 9
   },
   "_serpapi_cache": {
-    "2026-12-30|SSA|SJP|2027-03-24|2027-03-30": {
+    "2026-12-31|SSA|SJP|2027-03-24|2027-03-30": {
       "found": true,
-      "price": 586,
+      "price": 558,
       "airline": "Gol",
       "flight_number": "G3 2141",
       "dep_time": "03:40",
       "transfers": 1
     },
-    "2026-12-30|SSA|FOR|2027-06-16|2027-06-21": {
+    "2026-12-31|SSA|CUN|2027-03-30|2027-04-03": {
+      "found": true,
+      "price": 3945,
+      "airline": "Gol",
+      "flight_number": "G3 1691",
+      "dep_time": "13:40",
+      "transfers": 2
+    },
+    "2026-12-31|SSA|FOR|2027-06-16|2027-06-21": {
       "found": true,
       "price": 666,
       "airline": "LATAM",
       "flight_number": "LA 3651",
       "dep_time": "11:35",
-      "transfers": 0
-    },
-    "2026-12-30|SSA|CGH|2027-04-18|2027-04-24": {
-      "found": true,
-      "price": 630,
-      "airline": "Gol",
-      "flight_number": "G3 1629",
-      "dep_time": "09:55",
       "transfers": 0
     }
   },
@@ -751,17 +931,23 @@
     "https://news.google.com/rss/articles/CBMif0FVX3lxTE9LdUV4WXpUb0xUZVRIZi0yZWNVUmlTTlVTOHphSEpvZkxIbWR4eUw3SElhUEczVHJ4MFltd2NqTVpmbXhxN05PaU4tZGdmMHQ2NTBFZjlJUVV3anVZNTNpczZPVEJBMWstMFZMbHZiWHJnTkNvUHJXSU5SemVoRXc?oc=5",
     "https://news.google.com/rss/articles/CBMiRkFVX3lxTE9uNWM3ZjlUbHJrQzlGZ0NlbXYwNzFwMXB4SjhIak5CRTV3cXcyZjBIME11aVJERTlmc3k3SjN0ZkItRWM3eXc?oc=5",
     "https://news.google.com/rss/articles/CBMinwFBVV95cUxQUGlmREVGVk5NZXJ2M180ZDd3SkdMRFFORXRKNWJtUkVla2tzQmxra0tGYzViSmlzRzBRWi02YlZzWVU5Z0tIN3RJNTZaM0txVVBWN3I4VTNoUnJwdXlJUVBzc0ZiRzEyWEd1V01LWmJBanNFRmI5LUVDcFFxZnRJZU5FU2NIclkyX2l4RElpdjFPWjhVZVhldzFrN3ZTcEU?oc=5",
-    "https://news.google.com/rss/articles/CBMid0FVX3lxTFB3NGRCRWJVd3phdEtuQzRuU0Y1dTJ0akZMOF9JZGlMMDFTOWs5NXFUaF9qYl9veEZUdXBqb0RJUXhKaEpOOWdHT3U3cFFiUjBMYzVobkREVmpnb0x3OVpYSFhOdlp6MVRqOEpEekxwTERMcFpkaHpn?oc=5"
+    "https://news.google.com/rss/articles/CBMid0FVX3lxTFB3NGRCRWJVd3phdEtuQzRuU0Y1dTJ0akZMOF9JZGlMMDFTOWs5NXFUaF9qYl9veEZUdXBqb0RJUXhKaEpOOWdHT3U3cFFiUjBMYzVobkREVmpnb0x3OVpYSFhOdlp6MVRqOEpEekxwTERMcFpkaHpn?oc=5",
+    "https://news.google.com/rss/articles/CBMivwFBVV95cUxPRDBQV0NMVzJOQW5rRVRVeDRJcW9fNXhFT2MwYmJKYTNHR0dOdjZsN3hZMFFZSWVVR1NLNndFX0hOcXFpZ3UxTDVtb05aNl9selV6TFREZjViWWVhQUcwcFRNWnJ0NF85c0JFeTRYZGdRLUhVRG5BUEtjdHJSNmtwS0pOVTBNNTFtVnR1MUdqZ3FrSll0RTItNUhxMHVmdGZHMWttTHpFaHhQR3lKcHY1NzBsTGk3NjZhM0ZpNU1XNA?oc=5",
+    "https://news.google.com/rss/articles/CBMitgFBVV95cUxNOVFKUzBJNHF5azRjeERzaGd3SzJ4X3Q3eDVza3dIMmlLV3Q5clZHR3FMYmhEaXpZVHVRNGdZZnM2cFNJTElzaVloWmRJYU5sZV9TUzJuVFhheDctVTFWdHlvcXppRFItZ2V4bVg3eTBrdl9YMDB6cF9QbFVCTGZMUDVvb0U5U012MGFHQTJHallRQ01nZ0FVWjlMYkdVaFI3djhBSUNReVlodUVjbnI5aUFuMnVZdw?oc=5",
+    "https://news.google.com/rss/articles/CBMiRkFVX3lxTFBYX0RlRXRZYklOSWwzbHQyZUNyLWVlSzZVRHZLTjNlcmJiVjVFWGVQWC05VWJsbDhGWnF3eFV0bkZycUJiSnc?oc=5"
   ],
   "_livelo_seen_titles": [
-    "acúmulo assist card desconto seguro viagem",
-    "beleza compras hope insider oferece parceiros",
-    "assinar clube partir premium receba",
-    "bradesco devolução dólar exterior gasto oferece",
-    "bradesco compras devolução dólar internacionais oferecem",
-    "bônus dinheiro enviando milheiro partir smiles",
     "ganhe lojas oportunidade selecionadas",
-    "acumular bradesco melhor mileageplus pena united"
+    "assinar clube partir premium receba",
+    "assinar clube essencial milheiro partir receber",
+    "beleza compras hope insider oferece parceiros",
+    "clube essencial ganhar milheiro partir último",
+    "bradesco devolução dólar exterior gasto oferece",
+    "acúmulo assist card desconto seguro viagem",
+    "acumular bradesco melhor mileageplus pena united",
+    "bônus dinheiro enviando milheiro partir smiles",
+    "bradesco compras devolução dólar internacionais oferecem",
+    "milheiro multiplique partir seus turbo"
   ],
   "_sent_deals": {
     "SSA-FOR-2027-06-16-2027-06-21": {
@@ -783,6 +969,62 @@
     "SSA-BCN-2027-06-12-2027-06-15": {
       "ts": "2026-12-30T16:35:34.421467+00:00",
       "price": 4011
+    },
+    "SSA-BSB-2027-03-30-2027-04-03": {
+      "ts": "2026-12-31T01:39:43.235427+00:00",
+      "price": 835
+    },
+    "SSA-CFB-2027-04-03-2027-04-07": {
+      "ts": "2026-12-31T01:39:43.235427+00:00",
+      "price": 1003
+    },
+    "SSA-IGU-2027-05-01-2027-05-04": {
+      "ts": "2026-12-31T01:39:43.235427+00:00",
+      "price": 1190
+    },
+    "SSA-NVT-2027-03-07-2027-03-14": {
+      "ts": "2026-12-31T01:39:43.235427+00:00",
+      "price": 1187
+    },
+    "SSA-RIO-2027-10-02-2027-10-05": {
+      "ts": "2026-12-31T01:39:43.235427+00:00",
+      "price": 723
+    },
+    "SSA-BRC-2027-06-30-2027-07-04": {
+      "ts": "2026-12-31T01:39:45.219277+00:00",
+      "price": 3869
+    },
+    "SSA-BUE-2027-06-02-2027-06-07": {
+      "ts": "2026-12-31T01:39:45.219277+00:00",
+      "price": 2243
+    },
+    "SSA-CUN-2027-03-30-2027-04-03": {
+      "ts": "2026-12-31T01:39:45.219277+00:00",
+      "price": 3945
+    },
+    "SSA-MAD-2027-04-14-2027-04-28": {
+      "ts": "2026-12-31T01:39:45.219277+00:00",
+      "price": 4305
+    },
+    "SSA-MDE-2027-07-31-2027-08-06": {
+      "ts": "2026-12-31T01:39:45.219277+00:00",
+      "price": 3107
     }
+  },
+  "_rotation_sent": {
+    "BSB": "2026-12-31T01:39:43.235427+00:00",
+    "CFB": "2026-12-31T01:39:43.235427+00:00",
+    "IGU": "2026-12-31T01:39:43.235427+00:00",
+    "NVT": "2026-12-31T01:39:43.235427+00:00",
+    "RIO": "2026-12-31T01:39:43.235427+00:00",
+    "BRC": "2026-12-31T01:39:45.219277+00:00",
+    "BUE": "2026-12-31T01:39:45.219277+00:00",
+    "CUN": "2026-12-31T01:39:45.219277+00:00",
+    "MAD": "2026-12-31T01:39:45.219277+00:00",
+    "MDE": "2026-12-31T01:39:45.219277+00:00"
+  },
+  "_showcase_last_date": {
+    "domestic": "2026-12-31",
+    "international": "2026-12-31"
   }
 }
