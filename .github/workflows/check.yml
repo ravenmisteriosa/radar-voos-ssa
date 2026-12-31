@@ -1,10 +1,7 @@
 name: Radar de Voos SSA
 
 on:
-  schedule:
-    # 11:00 e 23:00 UTC = 08:00 e 20:00 no horário de Brasília (BRT, UTC-3)
-    - cron: "7 11,17,21 * * *"
-  workflow_dispatch: {} # permite rodar manualmente pela aba Actions
+  workflow_dispatch: {} # disparado pontualmente pelo cron-job.org (08:00, 14:00 e 18:00 BRT) ou manualmente
 
 permissions:
   contents: write # necessário para salvar price_history.json e deals.json
@@ -39,6 +36,7 @@ jobs:
           MD_RSS_MAX_AGE_DAYS: ${{ vars.MD_RSS_MAX_AGE_DAYS }}
           ENABLE_LIVELO_RSS: ${{ vars.ENABLE_LIVELO_RSS }}
           LIVELO_RSS_MAX_AGE_DAYS: ${{ vars.LIVELO_RSS_MAX_AGE_DAYS }}
+          ALERT_COOLDOWN_HOURS: ${{ vars.ALERT_COOLDOWN_HOURS }}
           SERPAPI_MAX_CHECKS_PER_RUN: ${{ vars.SERPAPI_MAX_CHECKS_PER_RUN }}
           SERPAPI_MONTHLY_BUDGET: ${{ vars.SERPAPI_MONTHLY_BUDGET }}
           SERPAPI_TOLERANCE_PCT: ${{ vars.SERPAPI_TOLERANCE_PCT }}
