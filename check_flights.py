@@ -26,7 +26,7 @@ import re
 import sys
 import time
 import xml.etree.ElementTree as ET
-from datetime import date, datetime, timezone
+from datetime import date, datetime, timedelta, timezone
 from email.utils import parsedate_to_datetime
 from statistics import mean
 from urllib.parse import quote_plus
@@ -1665,7 +1665,8 @@ def main(argv: list[str] | None = None) -> int:
         print("ERRO: defina TELEGRAM_BOT_TOKEN e TELEGRAM_CHAT_ID (ou use --dry-run).", file=sys.stderr)
         return 1
 
-    today = datetime.now(timezone.utc).strftime("%Y-%m-%d")
+    brt = timezone(timedelta(hours=-3))
+    today = datetime.now(brt).strftime("%Y-%m-%d")
     today_disp = fmt_date(today)
     history = load_history()
     catalog = load_city_catalog()
