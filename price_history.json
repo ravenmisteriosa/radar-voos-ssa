@@ -62,10 +62,10 @@
       },
       {
         "date": "2026-12-31",
-        "price": 1888
+        "price": 1568
       }
     ],
-    "lo": 1587
+    "lo": 1568
   },
   "SSA-BER-rt": {
     "series": [
@@ -296,7 +296,7 @@
       },
       {
         "date": "2026-12-31",
-        "price": 1225
+        "price": 1207
       }
     ],
     "lo": 1033
@@ -374,6 +374,10 @@
       {
         "date": "2026-12-29",
         "price": 5374
+      },
+      {
+        "date": "2026-12-31",
+        "price": 5980
       }
     ],
     "lo": 5374
@@ -506,7 +510,7 @@
       },
       {
         "date": "2026-12-31",
-        "price": 3107
+        "price": 3105
       }
     ],
     "lo": 3092
@@ -566,7 +570,7 @@
       },
       {
         "date": "2026-12-31",
-        "price": 1155
+        "price": 1147
       }
     ],
     "lo": 1119
@@ -769,6 +773,10 @@
       {
         "date": "2026-12-30",
         "price": 4413
+      },
+      {
+        "date": "2026-12-31",
+        "price": 4433
       }
     ],
     "lo": 4413
@@ -860,6 +868,10 @@
       {
         "date": "2026-12-29",
         "price": 865
+      },
+      {
+        "date": "2026-12-31",
+        "price": 890
       }
     ],
     "lo": 865
@@ -894,7 +906,7 @@
     "https://www.melhoresdestinos.com.br/promocao/dubai-melhor-do-mundo-qatar-passagenss-4694"
   ],
   "_serpapi_usage": {
-    "2026-12": 9
+    "2026-12": 12
   },
   "_serpapi_cache": {
     "2026-12-31|SSA|SJP|2027-03-24|2027-03-30": {
@@ -920,6 +932,30 @@
       "flight_number": "LA 3651",
       "dep_time": "11:35",
       "transfers": 0
+    },
+    "2026-12-31|SSA|CGH|2027-04-18|2027-04-24": {
+      "found": true,
+      "price": 679,
+      "airline": "Gol",
+      "flight_number": "G3 1629",
+      "dep_time": "09:55",
+      "transfers": 0
+    },
+    "2026-12-31|SSA|REC|2027-05-12|2027-05-17": {
+      "found": true,
+      "price": 721,
+      "airline": "Azul",
+      "flight_number": "AD 2730",
+      "dep_time": "05:55",
+      "transfers": 0
+    },
+    "2026-12-31|SSA|BCN|2027-06-12|2027-06-15": {
+      "found": true,
+      "price": 3938,
+      "airline": "Air Europa",
+      "flight_number": "UX 84",
+      "dep_time": "22:45",
+      "transfers": 1
     }
   },
   "_livelo_seen": [
@@ -934,24 +970,28 @@
     "https://news.google.com/rss/articles/CBMid0FVX3lxTFB3NGRCRWJVd3phdEtuQzRuU0Y1dTJ0akZMOF9JZGlMMDFTOWs5NXFUaF9qYl9veEZUdXBqb0RJUXhKaEpOOWdHT3U3cFFiUjBMYzVobkREVmpnb0x3OVpYSFhOdlp6MVRqOEpEekxwTERMcFpkaHpn?oc=5",
     "https://news.google.com/rss/articles/CBMivwFBVV95cUxPRDBQV0NMVzJOQW5rRVRVeDRJcW9fNXhFT2MwYmJKYTNHR0dOdjZsN3hZMFFZSWVVR1NLNndFX0hOcXFpZ3UxTDVtb05aNl9selV6TFREZjViWWVhQUcwcFRNWnJ0NF85c0JFeTRYZGdRLUhVRG5BUEtjdHJSNmtwS0pOVTBNNTFtVnR1MUdqZ3FrSll0RTItNUhxMHVmdGZHMWttTHpFaHhQR3lKcHY1NzBsTGk3NjZhM0ZpNU1XNA?oc=5",
     "https://news.google.com/rss/articles/CBMitgFBVV95cUxNOVFKUzBJNHF5azRjeERzaGd3SzJ4X3Q3eDVza3dIMmlLV3Q5clZHR3FMYmhEaXpZVHVRNGdZZnM2cFNJTElzaVloWmRJYU5sZV9TUzJuVFhheDctVTFWdHlvcXppRFItZ2V4bVg3eTBrdl9YMDB6cF9QbFVCTGZMUDVvb0U5U012MGFHQTJHallRQ01nZ0FVWjlMYkdVaFI3djhBSUNReVlodUVjbnI5aUFuMnVZdw?oc=5",
-    "https://news.google.com/rss/articles/CBMiRkFVX3lxTFBYX0RlRXRZYklOSWwzbHQyZUNyLWVlSzZVRHZLTjNlcmJiVjVFWGVQWC05VWJsbDhGWnF3eFV0bkZycUJiSnc?oc=5"
+    "https://news.google.com/rss/articles/CBMiRkFVX3lxTFBYX0RlRXRZYklOSWwzbHQyZUNyLWVlSzZVRHZLTjNlcmJiVjVFWGVQWC05VWJsbDhGWnF3eFV0bkZycUJiSnc?oc=5",
+    "https://news.google.com/rss/articles/CBMiogFBVV95cUxNWHpYbEVjdWIwRk5XNkdHbldQWEhkRFBYMi01M2c2Y3A3SUU1WEdzOW1JbjluOV9ldHNaVFJ0UVNqZGp1anlyTUZFR2NwOElQX19UbzhBTi1WNmlpSk5HNWxSeExEVi1IUzl1Z2IwdHBiVENPR2R0UFVKQkt1TVVQSVBpNmlzc3ZqcG1jellQUV9ocjlYRlRuOHFRVGYtSnNvQWc?oc=5",
+    "https://passageirodeprimeira.com/como-aproveitar-transferencia-bonificada-para-acumular-mais-milhas/"
   ],
   "_livelo_seen_titles": [
-    "ganhe lojas oportunidade selecionadas",
-    "assinar clube partir premium receba",
-    "assinar clube essencial milheiro partir receber",
-    "beleza compras hope insider oferece parceiros",
-    "clube essencial ganhar milheiro partir último",
     "bradesco devolução dólar exterior gasto oferece",
-    "acúmulo assist card desconto seguro viagem",
-    "acumular bradesco melhor mileageplus pena united",
-    "bônus dinheiro enviando milheiro partir smiles",
+    "assinar clube essencial milheiro partir receber",
     "bradesco compras devolução dólar internacionais oferecem",
-    "milheiro multiplique partir seus turbo"
+    "milheiro multiplique partir seus turbo",
+    "acumular aproveitar bonificada como milhas transferência",
+    "acúmulo assist card desconto seguro viagem",
+    "assinar clube partir premium receba",
+    "bônus dinheiro enviando milheiro partir smiles",
+    "clube essencial ganhar milheiro partir último",
+    "acumular bradesco melhor mileageplus pena united",
+    "ganhe lojas oportunidade selecionadas",
+    "acumulando oferece parceiros termine",
+    "beleza compras hope insider oferece parceiros"
   ],
   "_sent_deals": {
     "SSA-FOR-2027-06-16-2027-06-21": {
-      "ts": "2026-12-30T16:35:32.940259+00:00",
+      "ts": "2026-12-31T17:07:18.458935+00:00",
       "price": 666
     },
     "SSA-REC-2027-05-12-2027-05-17": {
@@ -959,16 +999,16 @@
       "price": 598
     },
     "SSA-SAO-2027-04-18-2027-04-24": {
-      "ts": "2026-12-30T16:35:32.940259+00:00",
-      "price": 630
+      "ts": "2026-12-31T17:07:18.458935+00:00",
+      "price": 679
     },
     "SSA-SJP-2027-03-24-2027-03-30": {
-      "ts": "2026-12-30T16:35:32.940259+00:00",
-      "price": 586
+      "ts": "2026-12-31T17:07:18.458935+00:00",
+      "price": 558
     },
     "SSA-BCN-2027-06-12-2027-06-15": {
-      "ts": "2026-12-30T16:35:34.421467+00:00",
-      "price": 4011
+      "ts": "2026-12-31T17:07:19.678226+00:00",
+      "price": 3938
     },
     "SSA-BSB-2027-03-30-2027-04-03": {
       "ts": "2026-12-31T01:39:43.235427+00:00",
@@ -1009,6 +1049,10 @@
     "SSA-MDE-2027-07-31-2027-08-06": {
       "ts": "2026-12-31T01:39:45.219277+00:00",
       "price": 3107
+    },
+    "SSA-BEL-2027-01-18-2027-01-25": {
+      "ts": "2026-12-31T17:07:18.458935+00:00",
+      "price": 1568
     }
   },
   "_rotation_sent": {
@@ -1021,10 +1065,33 @@
     "BUE": "2026-12-31T01:39:45.219277+00:00",
     "CUN": "2026-12-31T01:39:45.219277+00:00",
     "MAD": "2026-12-31T01:39:45.219277+00:00",
-    "MDE": "2026-12-31T01:39:45.219277+00:00"
+    "MDE": "2026-12-31T01:39:45.219277+00:00",
+    "BEL": "2026-12-31T17:07:18.458935+00:00",
+    "FOR": "2026-12-31T17:07:18.458935+00:00",
+    "SAO": "2026-12-31T17:07:18.458935+00:00",
+    "SJP": "2026-12-31T17:07:18.458935+00:00",
+    "BCN": "2026-12-31T17:07:19.678226+00:00"
   },
   "_showcase_last_date": {
     "domestic": "2026-12-31",
     "international": "2026-12-31"
+  },
+  "SSA-PAR-rt": {
+    "series": [
+      {
+        "date": "2026-12-31",
+        "price": 5019
+      }
+    ],
+    "lo": 5019
+  },
+  "SSA-ROM-rt": {
+    "series": [
+      {
+        "date": "2026-12-31",
+        "price": 5990
+      }
+    ],
+    "lo": 5990
   }
 }
