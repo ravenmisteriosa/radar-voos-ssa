@@ -157,12 +157,16 @@ MAX_QUOTE_AGE_DAYS = env_int("MAX_QUOTE_AGE_DAYS", 4)
 # Selo especial para passagens super baratas (casa dos R$ 300–450 ida e volta)
 ULTRA_CHEAP_BRL = env_int("ULTRA_CHEAP_BRL", 450)
 
-# Vitrine Rotativa: garante variedade diária de destinos diferentes (sem repetir por 3 dias)
+# Vitrine Rotativa: envia destinos 100% diferentes em cada horário (sem repetir por 5 dias!)
 ROTATING_SHOWCASE = env_bool("ROTATING_SHOWCASE", True)
-SHOWCASE_PER_TIER = env_int("SHOWCASE_PER_TIER", 5)
-ROTATION_COOLDOWN_DAYS = env_int("ROTATION_COOLDOWN_DAYS", 3)
-SHOWCASE_MAX_DOMESTIC_BRL = env_int("SHOWCASE_MAX_DOMESTIC_BRL", 1350)
+SHOWCASE_PER_TIER = env_int("SHOWCASE_PER_TIER", 4)
+ROTATION_COOLDOWN_DAYS = env_int("ROTATION_COOLDOWN_DAYS", 5)
+SHOWCASE_MAX_DOMESTIC_BRL = env_int("SHOWCASE_MAX_DOMESTIC_BRL", 1600)
 SHOWCASE_MAX_INTERNATIONAL_BRL = env_int("SHOWCASE_MAX_INTERNATIONAL_BRL", 5500)
+
+# Google Travel Explore (via SerpAPI): 2 buscas/dia (Mundo + América do Sul/Brasil)
+# = ~150 destinos REAIS AO VIVO do Google Flights (~60 créditos/mês, dentro dos 100 grátis!)
+ENABLE_GOOGLE_EXPLORE = env_bool("ENABLE_GOOGLE_EXPLORE", True)
 
 # Upgrade 2: Feed RSS oficial do Melhores Destinos (promoções de voos BR/SSA)
 ENABLE_MD_RSS = env_bool("ENABLE_MD_RSS", True)
@@ -181,11 +185,14 @@ LIVELO_RSS_FEEDS = [
     ("Melhores Destinos", "https://www.melhoresdestinos.com.br/feed"),
 ]
 
-# Trava anti-repetição de voos (horas): evita mandar o mesmo voo 3x no mesmo dia
-ALERT_COOLDOWN_HOURS = env_int("ALERT_COOLDOWN_HOURS", 24)
+# Trava anti-repetição de voos (horas): não repete o mesmo destino por 4 dias (96h)
+# salvo se o preço cair >= 10% abaixo do último envio!
+ALERT_COOLDOWN_HOURS = env_int("ALERT_COOLDOWN_HOURS", 96)
 
 # Upgrade 3: Validação AO VIVO no Google Flights via SerpAPI (opcional, grátis até 100/mês)
-SERPAPI_MAX_CHECKS_PER_RUN = env_int("SERPAPI_MAX_CHECKS_PER_RUN", 3)
+# Como o Google Travel Explore já traz ~150 destinos AO VIVO por 2 créditos/dia,
+# deixamos no máximo 1 checagem avulsa por execução para sobrar cota o mês inteiro.
+SERPAPI_MAX_CHECKS_PER_RUN = env_int("SERPAPI_MAX_CHECKS_PER_RUN", 1)
 SERPAPI_MONTHLY_BUDGET = env_int("SERPAPI_MONTHLY_BUDGET", 90)
 SERPAPI_TOLERANCE_PCT = env_float("SERPAPI_TOLERANCE_PCT", 0.10)
 SERPAPI_STRICT = env_bool("SERPAPI_STRICT", True)
@@ -460,8 +467,34 @@ _SEASON_PRECISE: dict[str, str] = {
 HISTORY_FILE = "price_history.json"
 API_V3 = "https://api.travelpayouts.com/aviasales/v3/prices_for_dates"
 API_V2_LATEST = "https://api.travelpayouts.com/v2/prices/latest"
+API_V1_CHEAP = "https://api.travelpayouts.com/v1/prices/cheap"
 CITIES_CATALOG_URL = "https://api.travelpayouts.com/data/pt/cities.json"
 AVIASALES_BASE = "https://www.aviasales.com"
+
+# Mapeia aeroportos metropolitanos para o código de cidade canônico (evita duplicar GIG/RIO, GRU/SAO, FCO/ROM...)
+AIRPORT_TO_CITY: dict[str, str] = {
+    "GRU": "SAO", "CGH": "SAO", "VCP": "SAO",
+    "GIG": "RIO", "SDU": "RIO",
+    "CNF": "BHZ", "PLU": "BHZ",
+    "AEP": "BUE", "EZE": "BUE",
+    "MCO": "ORL",
+    "JFK": "NYC", "EWR": "NYC", "LGA": "NYC",
+    "CDG": "PAR", "ORY": "PAR", "BVA": "PAR",
+    "FCO": "ROM", "CIA": "ROM",
+    "MXP": "MIL", "LIN": "MIL", "BGY": "MIL",
+    "LHR": "LON", "LGW": "LON", "STN": "LON", "LTN": "LON",
+    "NRT": "TYO", "HND": "TYO",
+    "KIX": "OSA",
+    "YYZ": "YTO", "YUL": "YMQ",
+    "ICN": "SEL", "GMP": "SEL",
+    "CMN": "CAS", "SVO": "MOW", "DME": "MOW", "VKO": "MOW",
+    "SAW": "IST",
+}
+
+
+def canonical_dest(code: str) -> str:
+    c = (code or "").upper().strip()
+    return AIRPORT_TO_CITY.get(c, c)
 
 _pacing_seconds = env_float("PACING_SECONDS", 0.35)
 
@@ -583,6 +616,8 @@ def passes_filter(
 def airline_label(code: str) -> str:
     if not code or code == "?":
         return "Cia a confirmar"
+    if len(code.strip()) > 3:
+        return code.strip()
     return AIRLINE_NAMES.get(code.upper(), code.upper())
 
 
@@ -713,7 +748,8 @@ def collect_open_radar(origin: str, token: str) -> dict[str, list[dict]]:
 
     def ingest(items: list[dict], source: str) -> None:
         for item in items:
-            dest = (item.get("destination") or "").upper()
+            raw_dest = (item.get("destination") or "").upper()
+            dest = canonical_dest(raw_dest)
             if not dest or dest == origin:
                 continue
             price = item.get("price") or item.get("value")
@@ -796,6 +832,57 @@ def collect_open_radar(origin: str, token: str) -> dict[str, list[dict]]:
     ingest(items_v2, "v2-latest")
     time.sleep(_pacing_seconds)
 
+    # 4B. Complemento v1/prices/cheap (traz destinos adicionais do Brasil/mundo como FLN, MAO, PMW/Jalapão, BOG)
+    try:
+        r_cheap = requests.get(
+            API_V1_CHEAP,
+            params={"origin": origin, "currency": CURRENCY, "token": token},
+            headers={"X-Access-Token": token},
+            timeout=20,
+        )
+        if r_cheap.status_code == 200:
+            cheap_data = r_cheap.json().get("data") or {}
+            if isinstance(cheap_data, dict):
+                for dest_code, variants in cheap_data.items():
+                    if not isinstance(variants, dict):
+                        continue
+                    for transfers_key, item in variants.items():
+                        if not isinstance(item, dict):
+                            continue
+                        price = item.get("price")
+                        if price is None:
+                            continue
+                        raw_dep = item.get("departure_at") or ""
+                        raw_ret = item.get("return_at") or ""
+                        dep, ret = raw_dep[:10], raw_ret[:10]
+                        c_dest = canonical_dest(dest_code)
+                        if not c_dest or c_dest == origin:
+                            continue
+                        try:
+                            tr = int(transfers_key)
+                        except ValueError:
+                            tr = None
+                        by_dest.setdefault(c_dest, []).append({
+                            "price": int(round(price)),
+                            "airline": item.get("airline") or "?",
+                            "flight_number": str(item.get("flight_number") or "").strip(),
+                            "gate": "Aviasales",
+                            "quote_date": "tarifa recente",
+                            "quote_age_days": 0,
+                            "departure_at": dep,
+                            "return_at": ret,
+                            "dep_time": _extract_time(raw_dep),
+                            "ret_time": _extract_time(raw_ret),
+                            "nights": trip_nights(dep, ret),
+                            "transfers": tr,
+                            "airport": dest_code.upper(),
+                            "link": None,
+                            "source": "v1-cheap",
+                        })
+    except Exception as e:  # noqa: BLE001
+        print(f"  ! {origin}->ALL v1-cheap: erro ({e})", file=sys.stderr)
+    time.sleep(_pacing_seconds)
+
     # 5. Consulta dedicada para destinos prioritários + FOCUS/WATCHLIST que faltaram na busca aberta
     priority_pool = set(PRIORITY_DESTINATIONS) if not FOCUS else set()
     extra_targets = (priority_pool | FOCUS | set(WATCHLIST)) - set(by_dest.keys())
@@ -814,9 +901,125 @@ def collect_open_radar(origin: str, token: str) -> dict[str, list[dict]]:
     return by_dest
 
 
+def collect_google_explore(
+    origin: str,
+    by_dest: dict[str, list[dict]],
+    history: dict,
+    today_iso: str,
+    serpapi_key: str,
+) -> int:
+    """Usa SerpAPI Google Travel Explore (2 créditos/dia, com cache diário) para descobrir
+    ~150 destinos REAIS AO VIVO saindo de Salvador no Mundo todo e na América do Sul/Brasil!"""
+    if not ENABLE_GOOGLE_EXPLORE or not serpapi_key:
+        return 0
+
+    ym = today_iso[:7]
+    usage = history.setdefault("_serpapi_usage", {})
+    used_month = int(usage.get(ym, 0))
+    explore_cache = history.setdefault("_explore_cache", {})
+    # Limpa caches de dias anteriores para manter price_history.json leve
+    for k in list(explore_cache.keys()):
+        if not k.startswith(f"{today_iso}|"):
+            explore_cache.pop(k, None)
+
+    scopes = [
+        ("world", None),            # Mundo inteiro (~90 destinos ao vivo)
+        ("south_america", "/m/06n3y"),  # Brasil + América do Sul + Caribe Sul (~85 destinos ao vivo)
+    ]
+    added = 0
+
+    for scope_name, area_id in scopes:
+        cache_key = f"{today_iso}|{origin}|{scope_name}"
+        cached_list = explore_cache.get(cache_key)
+
+        if cached_list is None:
+            if used_month >= SERPAPI_MONTHLY_BUDGET:
+                print(
+                    f"  [explore] cota mensal segura atingida ({used_month}/{SERPAPI_MONTHLY_BUDGET}); pulando {scope_name}.",
+                    file=sys.stderr,
+                )
+                continue
+            params = {
+                "engine": "google_travel_explore",
+                "departure_id": origin,
+                "currency": CURRENCY,
+                "hl": "pt",
+                "gl": "br",
+                "type": "1",
+                "api_key": serpapi_key,
+            }
+            if area_id:
+                params["arrival_area_id"] = area_id
+            try:
+                r = requests.get("https://serpapi.com/search.json", params=params, timeout=30)
+                if r.status_code != 200:
+                    print(f"  ! [explore] {origin} ({scope_name}): HTTP {r.status_code}", file=sys.stderr)
+                    continue
+                used_month += 1
+                usage[ym] = used_month
+                raw_dests = r.json().get("destinations") or []
+                cached_list = []
+                for x in raw_dests:
+                    price = x.get("flight_price")
+                    ap = ((x.get("destination_airport") or {}).get("code") or "").upper()
+                    if not ap or not isinstance(price, (int, float)):
+                        continue
+                    cached_list.append({
+                        "airport": ap,
+                        "name": (x.get("name") or "").strip(),
+                        "country": (x.get("country") or "").strip(),
+                        "price": int(round(price)),
+                        "start_date": (x.get("start_date") or "")[:10],
+                        "end_date": (x.get("end_date") or "")[:10],
+                        "airline": (x.get("airline") or "").strip(),
+                        "stops": x.get("number_of_stops"),
+                    })
+                explore_cache[cache_key] = cached_list
+                print(f"  [google explore] {origin} ({scope_name}): {len(cached_list)} destinos AO VIVO (crédito {used_month}/{SERPAPI_MONTHLY_BUDGET})")
+            except Exception as e:  # noqa: BLE001
+                print(f"  ! [explore] {origin} ({scope_name}): erro ({e})", file=sys.stderr)
+                continue
+        else:
+            print(f"  [google explore] {origin} ({scope_name}): {len(cached_list)} destinos do cache de hoje (0 créditos)")
+
+        for x in cached_list or []:
+            ap = x["airport"]
+            dest = canonical_dest(ap)
+            if not dest or dest == origin:
+                continue
+            dep, ret = x["start_date"], x["end_date"]
+            by_dest.setdefault(dest, []).append({
+                "price": x["price"],
+                "airline": x["airline"] or "?",
+                "flight_number": "",
+                "gate": "Google Flights",
+                "quote_date": "ao vivo hoje",
+                "quote_age_days": 0,
+                "departure_at": dep,
+                "return_at": ret,
+                "dep_time": "",
+                "ret_time": "",
+                "nights": trip_nights(dep, ret),
+                "transfers": x["stops"],
+                "airport": ap,
+                "link": None,
+                "source": "google-explore",
+                "live_verified": True,
+                "explore_name": x["name"],
+                "explore_country": x["country"],
+            })
+            added += 1
+    return added
+
+
 def pick_best_offer(offers: list[dict], cfg: dict) -> dict | None:
     def richness(o: dict) -> int:
-        return int(bool(o.get("dep_time"))) * 2 + int(bool(o.get("gate"))) + int(bool(o.get("link")))
+        return (
+            int(bool(o.get("live_verified"))) * 4
+            + int(bool(o.get("dep_time"))) * 2
+            + int(bool(o.get("gate")))
+            + int(bool(o.get("link")))
+        )
 
     valid = [
         o for o in offers
@@ -824,11 +1027,15 @@ def pick_best_offer(offers: list[dict], cfg: dict) -> dict | None:
     ]
     if not valid:
         return None
-    # Prefere ofertas v3 (têm cia aérea, nº do voo, horário exato e link Aviasales),
-    # usando v2-latest apenas se a rota não tiver v3 ou se for >3% mais barata.
-    v3_valid = [o for o in valid if o.get("source") != "v2-latest"]
+    # Prefere ofertas AO VIVO do Google Flights Explore quando disponíveis e competitivas
+    live_valid = [o for o in valid if o.get("source") == "google-explore"]
+    best_live = min(live_valid, key=lambda o: o["price"], default=None)
+    v3_valid = [o for o in valid if o.get("source") not in ("v2-latest", "google-explore")]
     best_v3 = min(v3_valid, key=lambda o: (o["price"], -richness(o)), default=None)
     best_all = min(valid, key=lambda o: (o["price"], -richness(o)))
+
+    if best_live and best_live["price"] <= best_all["price"] * 1.12:
+        return best_live
     if best_v3 and best_all["price"] >= best_v3["price"] * 0.97:
         return best_v3
     return best_all
@@ -1416,7 +1623,10 @@ def verify_deals_with_serpapi(deals: list[dict], history: dict, today_iso: str, 
             cache.pop(k, None)
 
     candidates = sorted(
-        [d for d in deals if d.get("is_deal") and d.get("departure_at") and d.get("return_at")],
+        [
+            d for d in deals
+            if d.get("is_deal") and not d.get("live_verified") and d.get("departure_at") and d.get("return_at")
+        ],
         key=lambda d: d["score"],
         reverse=True,
     )
@@ -1518,43 +1728,56 @@ def verify_deals_with_serpapi(deals: list[dict], history: dict, today_iso: str, 
 
 
 def filter_fresh_flight_alerts(deals: list[dict], history: dict) -> list[dict]:
-    """Trava anti-repetição: não reenvia o mesmo voo/datas nas últimas ALERT_COOLDOWN_HOURS
-    a menos que o preço caia >= 5% em relação ao que já foi enviado."""
+    """Trava anti-repetição forte: não repete o MESMO destino por ALERT_COOLDOWN_HOURS (96h = 4 dias),
+    mesmo se a data variar, a menos que o preço caia >= 10% abaixo do último envio."""
     if ALERT_COOLDOWN_HOURS <= 0:
         return deals
     now = datetime.now(timezone.utc)
     sent_map: dict = history.setdefault("_sent_deals", {})
-    # Limpa registros antigos (>7 dias) para não inchar price_history.json
+    # Limpa registros antigos (>10 dias) para não inchar price_history.json
     for k in list(sent_map.keys()):
         try:
             old_ts = datetime.fromisoformat(sent_map[k]["ts"])
-            if (now - old_ts).total_seconds() > 7 * 86400:
+            if (now - old_ts).total_seconds() > 10 * 86400:
                 sent_map.pop(k, None)
         except Exception:  # noqa: BLE001
             sent_map.pop(k, None)
+
+    # Indexa último envio recente por (origin, dest)
+    recent_by_dest: dict[tuple[str, str], tuple[float, int]] = {}
+    for sig, meta in sent_map.items():
+        try:
+            age_h = (now - datetime.fromisoformat(meta["ts"])).total_seconds() / 3600
+            if age_h >= ALERT_COOLDOWN_HOURS:
+                continue
+            parts = sig.split("-")
+            if len(parts) >= 2:
+                pair = (parts[0], canonical_dest(parts[1]))
+                prev_price = int(meta.get("price", 0))
+                if pair not in recent_by_dest or age_h < recent_by_dest[pair][0]:
+                    recent_by_dest[pair] = (age_h, prev_price)
+        except Exception:  # noqa: BLE001
+            pass
 
     out = []
     for d in deals:
         if not d.get("is_deal"):
             out.append(d)
             continue
-        sig = f"{d['origin']}-{d['dest']}-{d.get('departure_at','')}-{d.get('return_at','')}"
-        prev = sent_map.get(sig)
+        pair = (d["origin"], canonical_dest(d["dest"]))
+        prev = recent_by_dest.get(pair)
         if prev:
-            try:
-                age_h = (now - datetime.fromisoformat(prev["ts"])).total_seconds() / 3600
-                prev_price = prev.get("price", 0)
-                if age_h < ALERT_COOLDOWN_HOURS and d["price"] >= prev_price * 0.95:
-                    print(
-                        f"  [anti-repetição] {d['origin']}->{d['dest']} ({fmt_price(d['price'])}) "
-                        f"já enviado há {age_h:.1f}h — pulando duplicata."
-                    )
-                    copy_d = dict(d)
-                    copy_d["is_deal"] = False
-                    out.append(copy_d)
-                    continue
-            except Exception:  # noqa: BLE001
-                pass
+            age_h, prev_price = prev
+            if prev_price > 0 and d["price"] >= prev_price * 0.90:
+                print(
+                    f"  [anti-repetição] {d['origin']}->{d['dest']} ({fmt_price(d['price'])}) "
+                    f"já enviado há {age_h:.1f}h (por {fmt_price(prev_price)}) — pulando duplicata."
+                )
+                copy_d = dict(d)
+                copy_d["is_deal"] = False
+                copy_d["cooldown_blocked"] = True
+                out.append(copy_d)
+                continue
         out.append(d)
     return out
 
@@ -1566,20 +1789,16 @@ def mark_sent_flight_alerts(deals: list[dict], history: dict) -> None:
     for d in deals:
         if not (d.get("is_deal") or d.get("is_showcase")):
             continue
-        sig = f"{d['origin']}-{d['dest']}-{d.get('departure_at','')}-{d.get('return_at','')}"
+        cdest = canonical_dest(d["dest"])
+        sig = f"{d['origin']}-{cdest}-{d.get('departure_at','')}-{d.get('return_at','')}"
         sent_map[sig] = {"ts": now_iso, "price": d["price"]}
-        rot_map[d["dest"]] = now_iso
+        rot_map[cdest] = now_iso
 
 
 def apply_rotating_showcase(deals: list[dict], tier_name: str, history: dict, today_iso: str) -> list[dict]:
-    """Completa a vitrine diária com destinos variados que NÃO foram enviados nos últimos
-    ROTATION_COOLDOWN_DAYS dias (roda 1x por dia para manter variedade sem spam)."""
+    """Completa CADA horário (08:00, 14:00, 18:00) com destinos 100% NOVOS que NÃO foram
+    enviados nos últimos ROTATION_COOLDOWN_DAYS dias (5 dias!), priorizando tarifas AO VIVO."""
     if not ROTATING_SHOWCASE:
-        return deals
-    last_dates = history.get("_showcase_last_date", {})
-    if isinstance(last_dates, str):
-        last_dates = {}
-    if last_dates.get(tier_name) == today_iso:
         return deals
 
     already_firing = [d for d in deals if d.get("is_deal")]
@@ -1596,31 +1815,39 @@ def apply_rotating_showcase(deals: list[dict], tier_name: str, history: dict, to
             if (now - datetime.fromisoformat(meta["ts"])).total_seconds() < ROTATION_COOLDOWN_DAYS * 86400:
                 parts = sig.split("-")
                 if len(parts) >= 2:
-                    recently_sent_dests.add(parts[1])
+                    recently_sent_dests.add(canonical_dest(parts[1]))
         except Exception:  # noqa: BLE001
             pass
 
     max_price = SHOWCASE_MAX_DOMESTIC_BRL if tier_name == "domestic" else SHOWCASE_MAX_INTERNATIONAL_BRL
     priority_set = set(PRIORITY_DESTINATIONS)
-    firing_dests = {d["dest"] for d in already_firing} | recently_sent_dests
+    firing_dests = {canonical_dest(d["dest"]) for d in already_firing} | recently_sent_dests
 
     candidates = []
     for d in deals:
-        if d.get("is_deal") or d.get("serpapi_rejected") or d["dest"] in firing_dests or d["price"] > max_price:
+        cdest = canonical_dest(d["dest"])
+        if (
+            d.get("is_deal")
+            or d.get("serpapi_rejected")
+            or d.get("cooldown_blocked")
+            or cdest in firing_dests
+            or d["price"] > max_price
+        ):
             continue
-        last_ts = rot_map.get(d["dest"])
+        last_ts = rot_map.get(cdest) or rot_map.get(d["dest"])
         if last_ts:
             try:
                 if (now - datetime.fromisoformat(last_ts)).total_seconds() < ROTATION_COOLDOWN_DAYS * 86400:
                     continue
             except Exception:  # noqa: BLE001
                 pass
-        # Prioriza destinos desejados (Colômbia, San Andrés, Manaus, Jalapão, FLN, BPS, NYC, SCL, MVD...) e melhores preços
-        is_prio = 0 if d["dest"] in priority_set else 1
-        candidates.append((is_prio, d["price"] / max(d["target"], 1), d["price"], d))
+        # Prioriza: 1) destinos AO VIVO do Google Explore, 2) destinos prioritários desejados, 3) melhor custo-benefício
+        is_live = 0 if d.get("live_verified") else 1
+        is_prio = 0 if cdest in priority_set else 1
+        candidates.append((is_live, is_prio, d["price"] / max(d["target"], 1), d["price"], d))
 
-    candidates.sort(key=lambda x: (x[0], x[1], x[2]))
-    chosen_dests = {c[3]["dest"] for c in candidates[:slots]}
+    candidates.sort(key=lambda x: (x[0], x[1], x[2], x[3]))
+    chosen_dests = {c[4]["dest"] for c in candidates[:slots]}
     if not chosen_dests:
         return deals
 
@@ -1678,7 +1905,11 @@ def main(argv: list[str] | None = None) -> int:
 
     for origin in ORIGINS:
         by_dest = collect_open_radar(origin, token)
-        print(f"  [radar aberto] {origin}: {len(by_dest)} destinos únicos encontrados no cache")
+        explore_added = collect_google_explore(origin, by_dest, history, today, serpapi_key)
+        print(
+            f"  [radar aberto] {origin}: {len(by_dest)} destinos únicos "
+            f"(Travelpayouts + {explore_added} ofertas Google Explore AO VIVO)"
+        )
 
         for dest, offers in sorted(by_dest.items()):
             if FOCUS and dest not in FOCUS:
@@ -1688,6 +1919,15 @@ def main(argv: list[str] | None = None) -> int:
             best = pick_best_offer(offers, cfg)
             if best is None:
                 continue
+            # Se era um destino surpresa do Google Explore sem nome no catálogo, usa o nome oficial do Google!
+            if is_discovery and best.get("explore_name"):
+                ex_country = best.get("explore_country") or country
+                if ex_country.lower() in ("brasil", "brazil"):
+                    tier_name, city, country = "domestic", best["explore_name"], "Brasil"
+                    target = OPEN_DOMESTIC_MAX_BRL
+                else:
+                    country = ex_country or country
+                    city = _attach_country(best["explore_name"], country if country != "Internacional" else "")
 
             key = f"{origin}-{dest}-{cfg['trip_type']}"
             price = best["price"]
@@ -1752,6 +1992,7 @@ def main(argv: list[str] | None = None) -> int:
                 "below_target": below_target,
                 "big_drop": big_drop,
                 "all_time_low": all_time_low,
+                "live_verified": bool(best.get("live_verified", False)),
                 "cabin": (best["airline"] or "").upper() in _ULTRA_LOW_COST_CARRIERS,
                 "score": (target - price) / max(target, 1),
             }
