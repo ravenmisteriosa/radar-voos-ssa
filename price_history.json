@@ -12,6 +12,10 @@
       {
         "date": "2026-12-31",
         "price": 1267
+      },
+      {
+        "date": "2027-01-01",
+        "price": 1267
       }
     ],
     "lo": 1253
@@ -28,6 +32,10 @@
       },
       {
         "date": "2026-12-31",
+        "price": 8169
+      },
+      {
+        "date": "2027-01-01",
         "price": 8169
       }
     ],
@@ -46,6 +54,10 @@
       {
         "date": "2026-12-31",
         "price": 3905
+      },
+      {
+        "date": "2027-01-01",
+        "price": 4031
       }
     ],
     "lo": 3905
@@ -62,6 +74,10 @@
       },
       {
         "date": "2026-12-31",
+        "price": 790
+      },
+      {
+        "date": "2027-01-01",
         "price": 790
       }
     ],
@@ -80,9 +96,13 @@
       {
         "date": "2026-12-31",
         "price": 3998
+      },
+      {
+        "date": "2027-01-01",
+        "price": 3994
       }
     ],
-    "lo": 3998
+    "lo": 3994
   },
   "SSA-BHZ-rt": {
     "series": [
@@ -96,6 +116,10 @@
       },
       {
         "date": "2026-12-31",
+        "price": 783
+      },
+      {
+        "date": "2027-01-01",
         "price": 783
       }
     ],
@@ -114,6 +138,10 @@
       {
         "date": "2026-12-31",
         "price": 641
+      },
+      {
+        "date": "2027-01-01",
+        "price": 641
       }
     ],
     "lo": 627
@@ -130,6 +158,10 @@
       },
       {
         "date": "2026-12-31",
+        "price": 2833
+      },
+      {
+        "date": "2027-01-01",
         "price": 2833
       }
     ],
@@ -148,6 +180,10 @@
       {
         "date": "2026-12-31",
         "price": 676
+      },
+      {
+        "date": "2027-01-01",
+        "price": 676
       }
     ],
     "lo": 676
@@ -165,6 +201,10 @@
       {
         "date": "2026-12-31",
         "price": 2243
+      },
+      {
+        "date": "2027-01-01",
+        "price": 2367
       }
     ],
     "lo": 2243
@@ -181,6 +221,10 @@
       },
       {
         "date": "2026-12-31",
+        "price": 1003
+      },
+      {
+        "date": "2027-01-01",
         "price": 1003
       }
     ],
@@ -199,6 +243,10 @@
       {
         "date": "2026-12-31",
         "price": 1498
+      },
+      {
+        "date": "2027-01-01",
+        "price": 1498
       }
     ],
     "lo": 1472
@@ -215,6 +263,10 @@
       },
       {
         "date": "2026-12-31",
+        "price": 3153
+      },
+      {
+        "date": "2027-01-01",
         "price": 3153
       }
     ],
@@ -233,6 +285,10 @@
       {
         "date": "2026-12-31",
         "price": 1321
+      },
+      {
+        "date": "2027-01-01",
+        "price": 1394
       }
     ],
     "lo": 1321
@@ -250,6 +306,10 @@
       {
         "date": "2026-12-31",
         "price": 8989
+      },
+      {
+        "date": "2027-01-01",
+        "price": 9303
       }
     ],
     "lo": 8945
@@ -266,6 +326,10 @@
       },
       {
         "date": "2026-12-31",
+        "price": 7768
+      },
+      {
+        "date": "2027-01-01",
         "price": 7768
       }
     ],
@@ -284,6 +348,10 @@
       {
         "date": "2026-12-31",
         "price": 7103
+      },
+      {
+        "date": "2027-01-01",
+        "price": 7103
       }
     ],
     "lo": 7074
@@ -296,6 +364,10 @@
       },
       {
         "date": "2026-12-31",
+        "price": 1102
+      },
+      {
+        "date": "2027-01-01",
         "price": 1102
       }
     ],
@@ -314,9 +386,13 @@
       {
         "date": "2026-12-31",
         "price": 610
+      },
+      {
+        "date": "2027-01-01",
+        "price": 609
       }
     ],
-    "lo": 610
+    "lo": 609
   },
   "SSA-GOI-rt": {
     "series": [
@@ -330,6 +406,10 @@
       },
       {
         "date": "2026-12-31",
+        "price": 10670
+      },
+      {
+        "date": "2027-01-01",
         "price": 10670
       }
     ],
@@ -348,6 +428,10 @@
       {
         "date": "2026-12-31",
         "price": 1167
+      },
+      {
+        "date": "2027-01-01",
+        "price": 1167
       }
     ],
     "lo": 1161
@@ -365,6 +449,10 @@
       {
         "date": "2026-12-31",
         "price": 1190
+      },
+      {
+        "date": "2027-01-01",
+        "price": 1190
       }
     ],
     "lo": 1170
@@ -378,9 +466,13 @@
       {
         "date": "2026-12-31",
         "price": 3571
+      },
+      {
+        "date": "2027-01-01",
+        "price": 3569
       }
     ],
-    "lo": 3571
+    "lo": 3569
   },
   "SSA-JDO-rt": {
     "series": [
@@ -394,6 +486,10 @@
       },
       {
         "date": "2026-12-31",
+        "price": 1190
+      },
+      {
+        "date": "2027-01-01",
         "price": 1190
       }
     ],
@@ -417,6 +513,10 @@
       {
         "date": "2026-12-31",
         "price": 1068
+      },
+      {
+        "date": "2027-01-01",
+        "price": 1537
       }
     ],
     "lo": 1068
@@ -433,6 +533,10 @@
       },
       {
         "date": "2026-12-31",
+        "price": 4509
+      },
+      {
+        "date": "2027-01-01",
         "price": 4509
       }
     ],
@@ -451,6 +555,10 @@
       {
         "date": "2026-12-31",
         "price": 4460
+      },
+      {
+        "date": "2027-01-01",
+        "price": 4919
       }
     ],
     "lo": 4460
@@ -468,9 +576,13 @@
       {
         "date": "2026-12-31",
         "price": 3790
+      },
+      {
+        "date": "2027-01-01",
+        "price": 3789
       }
     ],
-    "lo": 3790
+    "lo": 3789
   },
   "SSA-MAO-rt": {
     "series": [
@@ -481,9 +593,13 @@
       {
         "date": "2026-12-31",
         "price": 1362
+      },
+      {
+        "date": "2027-01-01",
+        "price": 1076
       }
     ],
-    "lo": 1119
+    "lo": 1076
   },
   "SSA-MCZ-rt": {
     "series": [
@@ -497,6 +613,10 @@
       },
       {
         "date": "2026-12-31",
+        "price": 1133
+      },
+      {
+        "date": "2027-01-01",
         "price": 1133
       }
     ],
@@ -514,6 +634,10 @@
       },
       {
         "date": "2026-12-31",
+        "price": 3043
+      },
+      {
+        "date": "2027-01-01",
         "price": 3043
       }
     ],
@@ -545,6 +669,10 @@
       {
         "date": "2026-12-31",
         "price": 879
+      },
+      {
+        "date": "2027-01-01",
+        "price": 879
       }
     ],
     "lo": 876
@@ -561,6 +689,10 @@
       },
       {
         "date": "2026-12-31",
+        "price": 8425
+      },
+      {
+        "date": "2027-01-01",
         "price": 8425
       }
     ],
@@ -579,6 +711,10 @@
       {
         "date": "2026-12-31",
         "price": 1142
+      },
+      {
+        "date": "2027-01-01",
+        "price": 1142
       }
     ],
     "lo": 1119
@@ -595,6 +731,10 @@
       },
       {
         "date": "2026-12-31",
+        "price": 12976
+      },
+      {
+        "date": "2027-01-01",
         "price": 12976
       }
     ],
@@ -613,6 +753,10 @@
       {
         "date": "2026-12-31",
         "price": 1187
+      },
+      {
+        "date": "2027-01-01",
+        "price": 1255
       }
     ],
     "lo": 1181
@@ -630,6 +774,10 @@
       {
         "date": "2026-12-31",
         "price": 6938
+      },
+      {
+        "date": "2027-01-01",
+        "price": 6938
       }
     ],
     "lo": 6904
@@ -646,6 +794,10 @@
       },
       {
         "date": "2026-12-31",
+        "price": 1669
+      },
+      {
+        "date": "2027-01-01",
         "price": 1669
       }
     ],
@@ -677,6 +829,10 @@
       {
         "date": "2026-12-31",
         "price": 665
+      },
+      {
+        "date": "2027-01-01",
+        "price": 665
       }
     ],
     "lo": 661
@@ -703,6 +859,10 @@
       {
         "date": "2026-12-31",
         "price": 11873
+      },
+      {
+        "date": "2027-01-01",
+        "price": 11873
       }
     ],
     "lo": 11824
@@ -715,6 +875,10 @@
       },
       {
         "date": "2026-12-31",
+        "price": 691
+      },
+      {
+        "date": "2027-01-01",
         "price": 691
       }
     ],
@@ -733,6 +897,10 @@
       {
         "date": "2026-12-31",
         "price": 562
+      },
+      {
+        "date": "2027-01-01",
+        "price": 562
       }
     ],
     "lo": 562
@@ -750,6 +918,10 @@
       {
         "date": "2026-12-31",
         "price": 680
+      },
+      {
+        "date": "2027-01-01",
+        "price": 713
       }
     ],
     "lo": 680
@@ -767,6 +939,10 @@
       {
         "date": "2026-12-31",
         "price": 577
+      },
+      {
+        "date": "2027-01-01",
+        "price": 578
       }
     ],
     "lo": 577
@@ -780,6 +956,10 @@
       {
         "date": "2026-12-31",
         "price": 2483
+      },
+      {
+        "date": "2027-01-01",
+        "price": 2487
       }
     ],
     "lo": 2483
@@ -797,6 +977,10 @@
       {
         "date": "2026-12-31",
         "price": 4414
+      },
+      {
+        "date": "2027-01-01",
+        "price": 4413
       }
     ],
     "lo": 4413
@@ -814,9 +998,13 @@
       {
         "date": "2026-12-31",
         "price": 5720
+      },
+      {
+        "date": "2027-01-01",
+        "price": 5579
       }
     ],
-    "lo": 5720
+    "lo": 5579
   },
   "SSA-SJP-rt": {
     "series": [
@@ -830,6 +1018,10 @@
       },
       {
         "date": "2026-12-31",
+        "price": 543
+      },
+      {
+        "date": "2027-01-01",
         "price": 543
       }
     ],
@@ -857,6 +1049,10 @@
       {
         "date": "2026-12-31",
         "price": 6031
+      },
+      {
+        "date": "2027-01-01",
+        "price": 6031
       }
     ],
     "lo": 6006
@@ -883,6 +1079,10 @@
       {
         "date": "2026-12-31",
         "price": 7477
+      },
+      {
+        "date": "2027-01-01",
+        "price": 7478
       }
     ],
     "lo": 7477
@@ -895,6 +1095,10 @@
       },
       {
         "date": "2026-12-31",
+        "price": 886
+      },
+      {
+        "date": "2027-01-01",
         "price": 886
       }
     ],
@@ -913,6 +1117,10 @@
       {
         "date": "2026-12-31",
         "price": 4509
+      },
+      {
+        "date": "2027-01-01",
+        "price": 4509
       }
     ],
     "lo": 4490
@@ -926,63 +1134,32 @@
       {
         "date": "2026-12-31",
         "price": 809
+      },
+      {
+        "date": "2027-01-01",
+        "price": 809
       }
     ],
     "lo": 809
   },
   "_rss_seen": [
-    "https://www.melhoresdestinos.com.br/promocao/dubai-melhor-do-mundo-qatar-passagenss-4694"
+    "https://www.melhoresdestinos.com.br/promocao/dubai-melhor-do-mundo-qatar-passagenss-4694",
+    "https://www.melhoresdestinos.com.br/promocao/estados-unidos-em-2027-voos-para-miami-orlando-nova-york-e-los-angeles-a-partir-de-r-2-244-ida-e-volta",
+    "https://www.melhoresdestinos.com.br/promocao/europa-2027-selecao-passagens-3855-italia-espanha-portgual",
+    "https://www.melhoresdestinos.com.br/promocao/ultimas-ofertas-de-2026-selecao-de-voos-nacionais-a-partir-de-r-260-ida-e-volta-com-azul-gol-e-latam",
+    "https://www.melhoresdestinos.com.br/promocao/europa-com-a-tap-10x-4125"
   ],
   "_serpapi_usage": {
-    "2026-12": 14
+    "2026-12": 14,
+    "2027-01": 3
   },
   "_serpapi_cache": {
-    "2026-12-31|SSA|SJP|2027-03-24|2027-03-30": {
+    "2027-01-01|SSA|SJP|2027-03-24|2027-03-30": {
       "found": true,
       "price": 558,
       "airline": "Gol",
       "flight_number": "G3 2141",
       "dep_time": "03:40",
-      "transfers": 1
-    },
-    "2026-12-31|SSA|CUN|2027-03-30|2027-04-03": {
-      "found": true,
-      "price": 3945,
-      "airline": "Gol",
-      "flight_number": "G3 1691",
-      "dep_time": "13:40",
-      "transfers": 2
-    },
-    "2026-12-31|SSA|FOR|2027-06-16|2027-06-21": {
-      "found": true,
-      "price": 666,
-      "airline": "LATAM",
-      "flight_number": "LA 3651",
-      "dep_time": "11:35",
-      "transfers": 0
-    },
-    "2026-12-31|SSA|CGH|2027-04-18|2027-04-24": {
-      "found": true,
-      "price": 679,
-      "airline": "Gol",
-      "flight_number": "G3 1629",
-      "dep_time": "09:55",
-      "transfers": 0
-    },
-    "2026-12-31|SSA|REC|2027-05-12|2027-05-17": {
-      "found": true,
-      "price": 721,
-      "airline": "Azul",
-      "flight_number": "AD 2730",
-      "dep_time": "05:55",
-      "transfers": 0
-    },
-    "2026-12-31|SSA|BCN|2027-06-12|2027-06-15": {
-      "found": true,
-      "price": 3938,
-      "airline": "Air Europa",
-      "flight_number": "UX 84",
-      "dep_time": "22:45",
       "transfers": 1
     }
   },
@@ -1067,8 +1244,8 @@
       "price": 2243
     },
     "SSA-CUN-2027-03-30-2027-04-03": {
-      "ts": "2026-12-31T01:39:45.219277+00:00",
-      "price": 3945
+      "ts": "2027-01-01T11:01:29.332336+00:00",
+      "price": 3153
     },
     "SSA-MAD-2027-04-14-2027-04-28": {
       "ts": "2026-12-31T01:39:45.219277+00:00",
@@ -1177,6 +1354,34 @@
     "SSA-TYO-2027-02-22-2027-03-03": {
       "ts": "2026-12-31T21:00:51.951837+00:00",
       "price": 7477
+    },
+    "SSA-BPS-2027-04-24-2027-05-01": {
+      "ts": "2027-01-01T11:01:28.158018+00:00",
+      "price": 559
+    },
+    "SSA-CGB-2027-04-05-2027-04-12": {
+      "ts": "2027-01-01T11:01:28.158018+00:00",
+      "price": 1082
+    },
+    "SSA-MCZ-2027-04-10-2027-04-17": {
+      "ts": "2027-01-01T11:01:28.158018+00:00",
+      "price": 1133
+    },
+    "SSA-NAT-2027-04-10-2027-04-17": {
+      "ts": "2027-01-01T11:01:28.158018+00:00",
+      "price": 1142
+    },
+    "SSA-CUR-2027-02-18-2027-02-24": {
+      "ts": "2027-01-01T11:01:29.332336+00:00",
+      "price": 3783
+    },
+    "SSA-MDZ-2027-04-23-2027-04-29": {
+      "ts": "2027-01-01T11:01:29.332336+00:00",
+      "price": 2833
+    },
+    "SSA-MVD-2027-03-05-2027-03-11": {
+      "ts": "2027-01-01T11:01:29.332336+00:00",
+      "price": 2298
     }
   },
   "_rotation_sent": {
@@ -1187,7 +1392,7 @@
     "RIO": "2026-12-31T01:39:43.235427+00:00",
     "BRC": "2026-12-31T18:54:29.687213+00:00",
     "BUE": "2026-12-31T01:39:45.219277+00:00",
-    "CUN": "2026-12-31T01:39:45.219277+00:00",
+    "CUN": "2027-01-01T11:01:29.332336+00:00",
     "MAD": "2026-12-31T18:54:29.687213+00:00",
     "MDE": "2026-12-31T01:39:45.219277+00:00",
     "BEL": "2026-12-31T18:54:26.236462+00:00",
@@ -1206,44 +1411,58 @@
     "SHJ": "2026-12-31T18:54:29.687213+00:00",
     "VCE": "2026-12-31T18:54:29.687213+00:00",
     "VVI": "2026-12-31T18:54:29.687213+00:00",
-    "BPS": "2026-12-31T21:00:50.978275+00:00",
+    "BPS": "2027-01-01T11:01:28.158018+00:00",
     "FLN": "2026-12-31T21:00:50.978275+00:00",
     "MAO": "2026-12-31T21:00:50.978275+00:00",
     "STM": "2026-12-31T21:00:50.978275+00:00",
     "CTG": "2026-12-31T21:00:51.951837+00:00",
     "PAR": "2026-12-31T21:00:51.951837+00:00",
     "SCL": "2026-12-31T21:00:51.951837+00:00",
-    "TYO": "2026-12-31T21:00:51.951837+00:00"
+    "TYO": "2026-12-31T21:00:51.951837+00:00",
+    "CGB": "2027-01-01T11:01:28.158018+00:00",
+    "MCZ": "2027-01-01T11:01:28.158018+00:00",
+    "NAT": "2027-01-01T11:01:28.158018+00:00",
+    "CUR": "2027-01-01T11:01:29.332336+00:00",
+    "MDZ": "2027-01-01T11:01:29.332336+00:00",
+    "MVD": "2027-01-01T11:01:29.332336+00:00"
   },
   "_showcase_last_date": {
-    "domestic": "2026-12-31",
-    "international": "2026-12-31"
+    "domestic": "2027-01-01",
+    "international": "2027-01-01"
   },
   "SSA-PAR-rt": {
     "series": [
       {
         "date": "2026-12-31",
         "price": 4177
+      },
+      {
+        "date": "2027-01-01",
+        "price": 4174
       }
     ],
-    "lo": 4177
+    "lo": 4174
   },
   "SSA-ROM-rt": {
     "series": [
       {
         "date": "2026-12-31",
         "price": 3726
+      },
+      {
+        "date": "2027-01-01",
+        "price": 3723
       }
     ],
-    "lo": 3726
+    "lo": 3723
   },
   "_explore_cache": {
-    "2026-12-31|SSA|world": [
+    "2027-01-01|SSA|world": [
       {
         "airport": "LIS",
         "name": "Lisboa",
         "country": "Portugal",
-        "price": 4460,
+        "price": 4919,
         "start_date": "2027-04-09",
         "end_date": "2027-04-16",
         "airline": "Gol",
@@ -1253,7 +1472,7 @@
         "airport": "ORY",
         "name": "Paris",
         "country": "França",
-        "price": 4177,
+        "price": 4174,
         "start_date": "2027-02-28",
         "end_date": "2027-03-07",
         "airline": "Air Europa",
@@ -1263,9 +1482,9 @@
         "airport": "LHR",
         "name": "Londres",
         "country": "Reino Unido",
-        "price": 4461,
-        "start_date": "2027-03-25",
-        "end_date": "2027-03-31",
+        "price": 5211,
+        "start_date": "2027-02-12",
+        "end_date": "2027-02-20",
         "airline": "Air France e Gol",
         "stops": 2
       },
@@ -1273,7 +1492,7 @@
         "airport": "JFK",
         "name": "Nova Iorque",
         "country": "Estados Unidos",
-        "price": 5072,
+        "price": 5080,
         "start_date": "2027-02-18",
         "end_date": "2027-02-26",
         "airline": "COPA",
@@ -1283,17 +1502,17 @@
         "airport": "SIN",
         "name": "Singapura",
         "country": "Singapura",
-        "price": 8986,
-        "start_date": "2027-02-18",
-        "end_date": "2027-02-25",
-        "airline": "Etihad e LATAM",
-        "stops": 3
+        "price": 10977,
+        "start_date": "2027-03-06",
+        "end_date": "2027-03-12",
+        "airline": "Gol e Qatar Airways",
+        "stops": 2
       },
       {
         "airport": "FCO",
         "name": "Roma",
         "country": "Itália",
-        "price": 3726,
+        "price": 3723,
         "start_date": "2027-03-22",
         "end_date": "2027-03-30",
         "airline": "Gol e KLM",
@@ -1303,17 +1522,17 @@
         "airport": "BCN",
         "name": "Barcelona",
         "country": "Espanha",
-        "price": 3905,
-        "start_date": "2027-03-22",
-        "end_date": "2027-03-28",
-        "airline": "Gol e KLM",
+        "price": 4576,
+        "start_date": "2027-02-12",
+        "end_date": "2027-02-19",
+        "airline": "Air France e Gol",
         "stops": 2
       },
       {
         "airport": "SFO",
         "name": "São Francisco",
         "country": "Estados Unidos",
-        "price": 4987,
+        "price": 4995,
         "start_date": "2027-02-18",
         "end_date": "2027-02-24",
         "airline": "COPA",
@@ -1323,7 +1542,7 @@
         "airport": "LAX",
         "name": "Los Angeles",
         "country": "Estados Unidos",
-        "price": 4732,
+        "price": 4740,
         "start_date": "2027-02-18",
         "end_date": "2027-02-24",
         "airline": "COPA",
@@ -1333,7 +1552,7 @@
         "airport": "AMS",
         "name": "Amsterdã",
         "country": "Países Baixos",
-        "price": 4641,
+        "price": 4639,
         "start_date": "2027-03-28",
         "end_date": "2027-04-05",
         "airline": "LATAM e Tap Air Portugal",
@@ -1343,27 +1562,27 @@
         "airport": "SHJ",
         "name": "Dubai",
         "country": "Emirados Árabes Unidos",
-        "price": 5720,
-        "start_date": "2027-03-07",
-        "end_date": "2027-03-16",
-        "airline": "Gol, LATAM e Qatar Airways",
+        "price": 5579,
+        "start_date": "2027-03-29",
+        "end_date": "2027-04-05",
+        "airline": "Gol e Qatar Airways",
         "stops": 2
       },
       {
         "airport": "VCE",
         "name": "Veneza",
         "country": "Itália",
-        "price": 3672,
-        "start_date": "2027-03-22",
-        "end_date": "2027-03-28",
-        "airline": "Gol e KLM",
+        "price": 4338,
+        "start_date": "2027-02-12",
+        "end_date": "2027-02-19",
+        "airline": "Air France e Gol",
         "stops": 2
       },
       {
         "airport": "ORD",
         "name": "Chicago",
         "country": "Estados Unidos",
-        "price": 5345,
+        "price": 5353,
         "start_date": "2027-02-18",
         "end_date": "2027-02-24",
         "airline": "COPA",
@@ -1373,7 +1592,7 @@
         "airport": "IAD",
         "name": "Washington, D.C.",
         "country": "Estados Unidos",
-        "price": 4164,
+        "price": 4172,
         "start_date": "2027-02-27",
         "end_date": "2027-03-05",
         "airline": "COPA",
@@ -1393,7 +1612,7 @@
         "airport": "HND",
         "name": "Tóquio",
         "country": "Japão",
-        "price": 7477,
+        "price": 7478,
         "start_date": "2027-02-22",
         "end_date": "2027-03-03",
         "airline": "JAL e LATAM",
@@ -1403,9 +1622,9 @@
         "airport": "BKK",
         "name": "Bangkok",
         "country": "Tailândia",
-        "price": 8898,
-        "start_date": "2027-03-11",
-        "end_date": "2027-03-17",
+        "price": 8897,
+        "start_date": "2027-03-04",
+        "end_date": "2027-03-12",
         "airline": "Etihad e LATAM",
         "stops": 3
       },
@@ -1413,7 +1632,7 @@
         "airport": "BER",
         "name": "Berlim",
         "country": "Alemanha",
-        "price": 3998,
+        "price": 3994,
         "start_date": "2027-02-21",
         "end_date": "2027-02-28",
         "airline": "Gol e KLM",
@@ -1423,9 +1642,9 @@
         "airport": "LAS",
         "name": "Las Vegas",
         "country": "Estados Unidos",
-        "price": 5157,
-        "start_date": "2027-04-08",
-        "end_date": "2027-04-15",
+        "price": 6357,
+        "start_date": "2027-03-05",
+        "end_date": "2027-03-12",
         "airline": "American e Gol",
         "stops": 2
       },
@@ -1433,7 +1652,7 @@
         "airport": "FLR",
         "name": "Florença",
         "country": "Itália",
-        "price": 4434,
+        "price": 4432,
         "start_date": "2027-02-01",
         "end_date": "2027-02-08",
         "airline": "Air France e Gol",
@@ -1443,7 +1662,7 @@
         "airport": "EDI",
         "name": "Edimburgo",
         "country": "Reino Unido",
-        "price": 6317,
+        "price": 6299,
         "start_date": "2027-02-08",
         "end_date": "2027-02-15",
         "airline": "Air France e KLM",
@@ -1453,9 +1672,9 @@
         "airport": "SYD",
         "name": "Sydney",
         "country": "Austrália",
-        "price": 11892,
-        "start_date": "2027-03-12",
-        "end_date": "2027-03-20",
+        "price": 12146,
+        "start_date": "2027-02-25",
+        "end_date": "2027-03-03",
         "airline": "LATAM e Qantas",
         "stops": 3
       },
@@ -1463,19 +1682,19 @@
         "airport": "BOS",
         "name": "Boston",
         "country": "Estados Unidos",
-        "price": 6151,
-        "start_date": "2027-04-02",
-        "end_date": "2027-04-08",
-        "airline": "American e Gol",
+        "price": 5483,
+        "start_date": "2027-02-26",
+        "end_date": "2027-03-04",
+        "airline": "Avianca e Gol",
         "stops": 2
       },
       {
         "airport": "MIA",
         "name": "Miami",
         "country": "Estados Unidos",
-        "price": 4256,
+        "price": 4264,
         "start_date": "2027-02-01",
-        "end_date": "2027-02-09",
+        "end_date": "2027-02-07",
         "airline": "LATAM",
         "stops": 2
       },
@@ -1483,17 +1702,17 @@
         "airport": "PRG",
         "name": "Praga",
         "country": "Tchéquia",
-        "price": 5353,
-        "start_date": "2027-02-11",
-        "end_date": "2027-02-17",
-        "airline": "Tap Air Portugal",
-        "stops": 1
+        "price": 6294,
+        "start_date": "2027-01-31",
+        "end_date": "2027-02-07",
+        "airline": "Air France, KLM e Tap Air Portugal",
+        "stops": 2
       },
       {
         "airport": "MAD",
         "name": "Madrid",
         "country": "Espanha",
-        "price": 3790,
+        "price": 3789,
         "start_date": "2027-02-21",
         "end_date": "2027-03-02",
         "airline": "Air Europa",
@@ -1503,17 +1722,17 @@
         "airport": "ATH",
         "name": "Atenas",
         "country": "Grécia",
-        "price": 5069,
-        "start_date": "2027-05-27",
-        "end_date": "2027-06-02",
-        "airline": "Air France e Tap Air Portugal",
+        "price": 4777,
+        "start_date": "2027-06-13",
+        "end_date": "2027-06-19",
+        "airline": "Air Europa",
         "stops": 1
       },
       {
         "airport": "IST",
         "name": "Istambul",
         "country": "Turquia",
-        "price": 3571,
+        "price": 3569,
         "start_date": "2027-02-14",
         "end_date": "2027-02-20",
         "airline": "Air France e Gol",
@@ -1523,9 +1742,9 @@
         "airport": "VIE",
         "name": "Viena",
         "country": "Áustria",
-        "price": 5841,
-        "start_date": "2027-02-15",
-        "end_date": "2027-02-21",
+        "price": 5859,
+        "start_date": "2027-02-21",
+        "end_date": "2027-02-28",
         "airline": "Tap Air Portugal",
         "stops": 1
       },
@@ -1533,9 +1752,9 @@
         "airport": "BUD",
         "name": "Budapeste",
         "country": "Hungria",
-        "price": 6753,
-        "start_date": "2027-02-05",
-        "end_date": "2027-02-11",
+        "price": 6652,
+        "start_date": "2027-02-01",
+        "end_date": "2027-02-08",
         "airline": "Air France e KLM",
         "stops": 2
       },
@@ -1543,7 +1762,7 @@
         "airport": "SAN",
         "name": "San Diego",
         "country": "Estados Unidos",
-        "price": 6026,
+        "price": 6034,
         "start_date": "2027-01-25",
         "end_date": "2027-01-31",
         "airline": "COPA",
@@ -1553,7 +1772,7 @@
         "airport": "CPT",
         "name": "Cidade do Cabo",
         "country": "África do Sul",
-        "price": 5454,
+        "price": 5453,
         "start_date": "2027-02-14",
         "end_date": "2027-02-22",
         "airline": "LATAM",
@@ -1563,7 +1782,7 @@
         "airport": "MLA",
         "name": "Malta",
         "country": "Malta",
-        "price": 4283,
+        "price": 4259,
         "start_date": "2027-03-18",
         "end_date": "2027-03-24",
         "airline": "Air France, Gol, KLM e KM Malta Airlines",
@@ -1573,7 +1792,7 @@
         "airport": "MEL",
         "name": "Melbourne",
         "country": "Austrália",
-        "price": 12087,
+        "price": 12084,
         "start_date": "2027-02-01",
         "end_date": "2027-02-07",
         "airline": "Emirates e Gol",
@@ -1583,7 +1802,7 @@
         "airport": "YYZ",
         "name": "Toronto",
         "country": "Canadá",
-        "price": 5146,
+        "price": 5145,
         "start_date": "2027-02-18",
         "end_date": "2027-02-24",
         "airline": "Air Canada, Gol, LATAM e United",
@@ -1593,9 +1812,9 @@
         "airport": "DUB",
         "name": "Dublin",
         "country": "Irlanda",
-        "price": 6274,
-        "start_date": "2027-03-04",
-        "end_date": "2027-03-12",
+        "price": 6283,
+        "start_date": "2027-04-15",
+        "end_date": "2027-04-21",
         "airline": "Tap Air Portugal",
         "stops": 1
       },
@@ -1613,9 +1832,9 @@
         "airport": "CPH",
         "name": "Copenhague",
         "country": "Dinamarca",
-        "price": 5099,
-        "start_date": "2027-02-22",
-        "end_date": "2027-03-01",
+        "price": 5096,
+        "start_date": "2027-02-18",
+        "end_date": "2027-02-24",
         "airline": "Tap Air Portugal",
         "stops": 1
       },
@@ -1623,7 +1842,7 @@
         "airport": "YUL",
         "name": "Montreal",
         "country": "Canadá",
-        "price": 4900,
+        "price": 4892,
         "start_date": "2027-02-25",
         "end_date": "2027-03-03",
         "airline": "Air Canada, Avianca, Gol e United",
@@ -1633,10 +1852,10 @@
         "airport": "GIG",
         "name": "Rio de Janeiro",
         "country": "Brasil",
-        "price": 680,
+        "price": 713,
         "start_date": "2027-03-05",
         "end_date": "2027-03-11",
-        "airline": "Gol",
+        "airline": "Gol e LATAM",
         "stops": 0
       },
       {
@@ -1653,9 +1872,9 @@
         "airport": "PER",
         "name": "Perth",
         "country": "Austrália",
-        "price": 12884,
-        "start_date": "2027-02-19",
-        "end_date": "2027-02-26",
+        "price": 12896,
+        "start_date": "2027-02-22",
+        "end_date": "2027-02-28",
         "airline": "Air France e Qantas",
         "stops": 2
       },
@@ -1663,7 +1882,7 @@
         "airport": "JNB",
         "name": "Johanesburgo",
         "country": "África do Sul",
-        "price": 5000,
+        "price": 4999,
         "start_date": "2027-02-01",
         "end_date": "2027-02-07",
         "airline": "LATAM",
@@ -1673,17 +1892,17 @@
         "airport": "GRU",
         "name": "São Paulo",
         "country": "Brasil",
-        "price": 577,
+        "price": 578,
         "start_date": "2027-04-01",
         "end_date": "2027-04-07",
-        "airline": "Gol",
+        "airline": "LATAM",
         "stops": 0
       },
       {
         "airport": "USH",
         "name": "Ushuaia",
         "country": "Argentina",
-        "price": 3934,
+        "price": 4229,
         "start_date": "2027-03-08",
         "end_date": "2027-03-16",
         "airline": "Aerolineas Argentinas",
@@ -1693,10 +1912,10 @@
         "airport": "FTE",
         "name": "El Calafate",
         "country": "Argentina",
-        "price": 5077,
-        "start_date": "2027-01-18",
-        "end_date": "2027-01-24",
-        "airline": "Aerolineas Argentinas e Gol",
+        "price": 4469,
+        "start_date": "2027-01-15",
+        "end_date": "2027-01-21",
+        "airline": "Gol",
         "stops": 2
       },
       {
@@ -1713,9 +1932,9 @@
         "airport": "FEN",
         "name": "Fernando de Noronha",
         "country": "Brasil",
-        "price": 2194,
-        "start_date": "2027-01-28",
-        "end_date": "2027-02-03",
+        "price": 2420,
+        "start_date": "2027-01-30",
+        "end_date": "2027-02-05",
         "airline": "LATAM",
         "stops": 1
       },
@@ -1730,15 +1949,15 @@
         "stops": 2
       }
     ],
-    "2026-12-31|SSA|south_america": [
+    "2027-01-01|SSA|south_america": [
       {
         "airport": "GIG",
         "name": "Rio de Janeiro",
         "country": "Brasil",
-        "price": 746,
-        "start_date": "2027-03-01",
-        "end_date": "2027-03-07",
-        "airline": "LATAM",
+        "price": 713,
+        "start_date": "2027-03-05",
+        "end_date": "2027-03-11",
+        "airline": "Gol e LATAM",
         "stops": 0
       },
       {
@@ -1765,20 +1984,20 @@
         "airport": "GRU",
         "name": "São Paulo",
         "country": "Brasil",
-        "price": 577,
+        "price": 578,
         "start_date": "2027-04-01",
         "end_date": "2027-04-07",
-        "airline": "Gol",
+        "airline": "LATAM",
         "stops": 0
       },
       {
         "airport": "LIM",
         "name": "Lima",
         "country": "Peru",
-        "price": 3992,
-        "start_date": "2027-01-15",
-        "end_date": "2027-01-23",
-        "airline": "LATAM",
+        "price": 3935,
+        "start_date": "2027-03-11",
+        "end_date": "2027-03-17",
+        "airline": "COPA",
         "stops": 1
       },
       {
@@ -1786,8 +2005,8 @@
         "name": "Cusco",
         "country": "Peru",
         "price": 4239,
-        "start_date": "2027-03-05",
-        "end_date": "2027-03-12",
+        "start_date": "2027-01-22",
+        "end_date": "2027-01-31",
         "airline": "LATAM",
         "stops": 1
       },
@@ -1805,7 +2024,7 @@
         "airport": "CTG",
         "name": "Cartagena das Índias",
         "country": "Colômbia",
-        "price": 3006,
+        "price": 3008,
         "start_date": "2027-04-26",
         "end_date": "2027-05-03",
         "airline": "Avianca e Gol",
@@ -1825,7 +2044,7 @@
         "airport": "SCL",
         "name": "Santiago",
         "country": "Chile",
-        "price": 2483,
+        "price": 2487,
         "start_date": "2027-03-28",
         "end_date": "2027-04-03",
         "airline": "Aerolineas Argentinas, Gol e LATAM",
@@ -1842,13 +2061,23 @@
         "stops": 1
       },
       {
+        "airport": "IPC",
+        "name": "Ilha de Páscoa",
+        "country": "Chile",
+        "price": 11070,
+        "start_date": "2027-01-07",
+        "end_date": "2027-01-13",
+        "airline": "LATAM",
+        "stops": 3
+      },
+      {
         "airport": "MDZ",
         "name": "Mendoza",
         "country": "Argentina",
-        "price": 3864,
-        "start_date": "2027-03-25",
-        "end_date": "2027-04-01",
-        "airline": "LATAM",
+        "price": 2833,
+        "start_date": "2027-04-23",
+        "end_date": "2027-04-29",
+        "airline": "Aerolineas Argentinas",
         "stops": 1
       },
       {
@@ -1865,10 +2094,10 @@
         "airport": "LPB",
         "name": "La Paz",
         "country": "Bolívia",
-        "price": 5820,
-        "start_date": "2027-03-06",
-        "end_date": "2027-03-12",
-        "airline": "LATAM",
+        "price": 9806,
+        "start_date": "2027-02-28",
+        "end_date": "2027-03-07",
+        "airline": "Aerolineas Argentinas e BoA",
         "stops": 2
       },
       {
@@ -1885,7 +2114,7 @@
         "airport": "USH",
         "name": "Ushuaia",
         "country": "Argentina",
-        "price": 3934,
+        "price": 4229,
         "start_date": "2027-03-08",
         "end_date": "2027-03-16",
         "airline": "Aerolineas Argentinas",
@@ -1895,10 +2124,10 @@
         "airport": "FTE",
         "name": "El Calafate",
         "country": "Argentina",
-        "price": 5077,
-        "start_date": "2027-01-18",
-        "end_date": "2027-01-24",
-        "airline": "Aerolineas Argentinas e Gol",
+        "price": 4469,
+        "start_date": "2027-01-15",
+        "end_date": "2027-01-21",
+        "airline": "Gol",
         "stops": 2
       },
       {
@@ -1925,9 +2154,9 @@
         "airport": "FEN",
         "name": "Fernando de Noronha",
         "country": "Brasil",
-        "price": 2194,
-        "start_date": "2027-01-28",
-        "end_date": "2027-02-03",
+        "price": 2420,
+        "start_date": "2027-01-30",
+        "end_date": "2027-02-05",
         "airline": "LATAM",
         "stops": 1
       },
@@ -1935,10 +2164,10 @@
         "airport": "MAO",
         "name": "Manaus",
         "country": "Brasil",
-        "price": 1362,
-        "start_date": "2027-03-01",
-        "end_date": "2027-03-07",
-        "airline": "LATAM",
+        "price": 1076,
+        "start_date": "2027-04-01",
+        "end_date": "2027-04-09",
+        "airline": "Gol",
         "stops": 1
       },
       {
@@ -1955,7 +2184,7 @@
         "airport": "CWB",
         "name": "Curitiba",
         "country": "Brasil",
-        "price": 1321,
+        "price": 1394,
         "start_date": "2027-03-01",
         "end_date": "2027-03-07",
         "airline": "LATAM",
@@ -1985,9 +2214,9 @@
         "airport": "COR",
         "name": "Córdoba",
         "country": "Argentina",
-        "price": 3949,
-        "start_date": "2027-01-15",
-        "end_date": "2027-01-21",
+        "price": 3737,
+        "start_date": "2027-01-31",
+        "end_date": "2027-02-07",
         "airline": "LATAM",
         "stops": 1
       },
@@ -1995,10 +2224,10 @@
         "airport": "FOR",
         "name": "Fortaleza",
         "country": "Brasil",
-        "price": 610,
-        "start_date": "2027-03-01",
-        "end_date": "2027-03-08",
-        "airline": "LATAM",
+        "price": 609,
+        "start_date": "2027-03-20",
+        "end_date": "2027-03-28",
+        "airline": "Gol e LATAM",
         "stops": 0
       },
       {
@@ -2006,8 +2235,8 @@
         "name": "Belém",
         "country": "Brasil",
         "price": 790,
-        "start_date": "2027-02-19",
-        "end_date": "2027-02-25",
+        "start_date": "2027-02-18",
+        "end_date": "2027-02-24",
         "airline": "Gol",
         "stops": 2
       },
@@ -2036,18 +2265,28 @@
         "name": "Cuiabá",
         "country": "Brasil",
         "price": 1082,
-        "start_date": "2027-04-15",
-        "end_date": "2027-04-23",
+        "start_date": "2027-04-05",
+        "end_date": "2027-04-12",
         "airline": "Gol e LATAM",
         "stops": 1
+      },
+      {
+        "airport": "GPS",
+        "name": "Ilha de Baltra",
+        "country": "Equador",
+        "price": 6715,
+        "start_date": "2027-01-07",
+        "end_date": "2027-01-13",
+        "airline": "LATAM",
+        "stops": 3
       },
       {
         "airport": "BPS",
         "name": "Porto Seguro",
         "country": "Brasil",
-        "price": 630,
-        "start_date": "2027-05-08",
-        "end_date": "2027-05-15",
+        "price": 559,
+        "start_date": "2027-04-24",
+        "end_date": "2027-05-01",
         "airline": "Azul",
         "stops": 0
       },
@@ -2078,6 +2317,10 @@
       {
         "date": "2026-12-31",
         "price": 4002
+      },
+      {
+        "date": "2027-01-01",
+        "price": 4002
       }
     ],
     "lo": 4002
@@ -2087,23 +2330,35 @@
       {
         "date": "2026-12-31",
         "price": 4641
+      },
+      {
+        "date": "2027-01-01",
+        "price": 4639
       }
     ],
-    "lo": 4641
+    "lo": 4639
   },
   "SSA-ATH-rt": {
     "series": [
       {
         "date": "2026-12-31",
         "price": 5069
+      },
+      {
+        "date": "2027-01-01",
+        "price": 4777
       }
     ],
-    "lo": 5069
+    "lo": 4777
   },
   "SSA-AUA-rt": {
     "series": [
       {
         "date": "2026-12-31",
+        "price": 3672
+      },
+      {
+        "date": "2027-01-01",
         "price": 3672
       }
     ],
@@ -2114,14 +2369,22 @@
       {
         "date": "2026-12-31",
         "price": 8898
+      },
+      {
+        "date": "2027-01-01",
+        "price": 8897
       }
     ],
-    "lo": 8898
+    "lo": 8897
   },
   "SSA-BOG-rt": {
     "series": [
       {
         "date": "2026-12-31",
+        "price": 2668
+      },
+      {
+        "date": "2027-01-01",
         "price": 2668
       }
     ],
@@ -2132,32 +2395,48 @@
       {
         "date": "2026-12-31",
         "price": 6151
+      },
+      {
+        "date": "2027-01-01",
+        "price": 5483
       }
     ],
-    "lo": 6151
+    "lo": 5483
   },
   "SSA-BPS-rt": {
     "series": [
       {
         "date": "2026-12-31",
         "price": 630
+      },
+      {
+        "date": "2027-01-01",
+        "price": 559
       }
     ],
-    "lo": 630
+    "lo": 559
   },
   "SSA-BUD-rt": {
     "series": [
       {
         "date": "2026-12-31",
         "price": 6753
+      },
+      {
+        "date": "2027-01-01",
+        "price": 6652
       }
     ],
-    "lo": 6753
+    "lo": 6652
   },
   "SSA-CGB-rt": {
     "series": [
       {
         "date": "2026-12-31",
+        "price": 1082
+      },
+      {
+        "date": "2027-01-01",
         "price": 1082
       }
     ],
@@ -2168,33 +2447,49 @@
       {
         "date": "2026-12-31",
         "price": 3949
+      },
+      {
+        "date": "2027-01-01",
+        "price": 3737
       }
     ],
-    "lo": 3949
+    "lo": 3737
   },
   "SSA-CPH-rt": {
     "series": [
       {
         "date": "2026-12-31",
         "price": 5099
+      },
+      {
+        "date": "2027-01-01",
+        "price": 5096
       }
     ],
-    "lo": 5099
+    "lo": 5096
   },
   "SSA-CPT-rt": {
     "series": [
       {
         "date": "2026-12-31",
         "price": 5454
+      },
+      {
+        "date": "2027-01-01",
+        "price": 5453
       }
     ],
-    "lo": 5454
+    "lo": 5453
   },
   "SSA-CTG-rt": {
     "series": [
       {
         "date": "2026-12-31",
         "price": 3006
+      },
+      {
+        "date": "2027-01-01",
+        "price": 3008
       }
     ],
     "lo": 3006
@@ -2203,6 +2498,10 @@
     "series": [
       {
         "date": "2026-12-31",
+        "price": 3783
+      },
+      {
+        "date": "2027-01-01",
         "price": 3783
       }
     ],
@@ -2213,6 +2512,10 @@
       {
         "date": "2026-12-31",
         "price": 4239
+      },
+      {
+        "date": "2027-01-01",
+        "price": 4239
       }
     ],
     "lo": 4239
@@ -2222,6 +2525,10 @@
       {
         "date": "2026-12-31",
         "price": 6274
+      },
+      {
+        "date": "2027-01-01",
+        "price": 6283
       }
     ],
     "lo": 6274
@@ -2231,15 +2538,23 @@
       {
         "date": "2026-12-31",
         "price": 6317
+      },
+      {
+        "date": "2027-01-01",
+        "price": 6299
       }
     ],
-    "lo": 6317
+    "lo": 6299
   },
   "SSA-FEN-rt": {
     "series": [
       {
         "date": "2026-12-31",
         "price": 2194
+      },
+      {
+        "date": "2027-01-01",
+        "price": 2420
       }
     ],
     "lo": 2194
@@ -2249,23 +2564,35 @@
       {
         "date": "2026-12-31",
         "price": 4434
+      },
+      {
+        "date": "2027-01-01",
+        "price": 4432
       }
     ],
-    "lo": 4434
+    "lo": 4432
   },
   "SSA-FTE-rt": {
     "series": [
       {
         "date": "2026-12-31",
         "price": 5077
+      },
+      {
+        "date": "2027-01-01",
+        "price": 4469
       }
     ],
-    "lo": 5077
+    "lo": 4469
   },
   "SSA-HKG-rt": {
     "series": [
       {
         "date": "2026-12-31",
+        "price": 9971
+      },
+      {
+        "date": "2027-01-01",
         "price": 9971
       }
     ],
@@ -2276,6 +2603,10 @@
       {
         "date": "2026-12-31",
         "price": 4164
+      },
+      {
+        "date": "2027-01-01",
+        "price": 4172
       }
     ],
     "lo": 4164
@@ -2285,14 +2616,22 @@
       {
         "date": "2026-12-31",
         "price": 5000
+      },
+      {
+        "date": "2027-01-01",
+        "price": 4999
       }
     ],
-    "lo": 5000
+    "lo": 4999
   },
   "SSA-KZN-rt": {
     "series": [
       {
         "date": "2026-12-31",
+        "price": 70876
+      },
+      {
+        "date": "2027-01-01",
         "price": 70876
       }
     ],
@@ -2303,6 +2642,10 @@
       {
         "date": "2026-12-31",
         "price": 5157
+      },
+      {
+        "date": "2027-01-01",
+        "price": 6357
       }
     ],
     "lo": 5157
@@ -2312,6 +2655,10 @@
       {
         "date": "2026-12-31",
         "price": 4732
+      },
+      {
+        "date": "2027-01-01",
+        "price": 4740
       }
     ],
     "lo": 4732
@@ -2321,15 +2668,23 @@
       {
         "date": "2026-12-31",
         "price": 3992
+      },
+      {
+        "date": "2027-01-01",
+        "price": 3935
       }
     ],
-    "lo": 3992
+    "lo": 3935
   },
   "SSA-LON-rt": {
     "series": [
       {
         "date": "2026-12-31",
         "price": 4461
+      },
+      {
+        "date": "2027-01-01",
+        "price": 5211
       }
     ],
     "lo": 4461
@@ -2339,6 +2694,10 @@
       {
         "date": "2026-12-31",
         "price": 5820
+      },
+      {
+        "date": "2027-01-01",
+        "price": 9806
       }
     ],
     "lo": 5820
@@ -2347,6 +2706,10 @@
     "series": [
       {
         "date": "2026-12-31",
+        "price": 1668
+      },
+      {
+        "date": "2027-01-01",
         "price": 1668
       }
     ],
@@ -2357,24 +2720,36 @@
       {
         "date": "2026-12-31",
         "price": 3864
+      },
+      {
+        "date": "2027-01-01",
+        "price": 2833
       }
     ],
-    "lo": 3864
+    "lo": 2833
   },
   "SSA-MEL-rt": {
     "series": [
       {
         "date": "2026-12-31",
         "price": 12087
+      },
+      {
+        "date": "2027-01-01",
+        "price": 12084
       }
     ],
-    "lo": 12087
+    "lo": 12084
   },
   "SSA-MIA-rt": {
     "series": [
       {
         "date": "2026-12-31",
         "price": 4256
+      },
+      {
+        "date": "2027-01-01",
+        "price": 4264
       }
     ],
     "lo": 4256
@@ -2384,14 +2759,22 @@
       {
         "date": "2026-12-31",
         "price": 4283
+      },
+      {
+        "date": "2027-01-01",
+        "price": 4259
       }
     ],
-    "lo": 4283
+    "lo": 4259
   },
   "SSA-MVD-rt": {
     "series": [
       {
         "date": "2026-12-31",
+        "price": 2298
+      },
+      {
+        "date": "2027-01-01",
         "price": 2298
       }
     ],
@@ -2402,6 +2785,10 @@
       {
         "date": "2026-12-31",
         "price": 26639
+      },
+      {
+        "date": "2027-01-01",
+        "price": 26639
       }
     ],
     "lo": 26639
@@ -2411,6 +2798,10 @@
       {
         "date": "2026-12-31",
         "price": 5072
+      },
+      {
+        "date": "2027-01-01",
+        "price": 5080
       }
     ],
     "lo": 5072
@@ -2420,6 +2811,10 @@
       {
         "date": "2026-12-31",
         "price": 5345
+      },
+      {
+        "date": "2027-01-01",
+        "price": 5353
       }
     ],
     "lo": 5345
@@ -2428,6 +2823,10 @@
     "series": [
       {
         "date": "2026-12-31",
+        "price": 2929
+      },
+      {
+        "date": "2027-01-01",
         "price": 2929
       }
     ],
@@ -2438,6 +2837,10 @@
       {
         "date": "2026-12-31",
         "price": 12884
+      },
+      {
+        "date": "2027-01-01",
+        "price": 12896
       }
     ],
     "lo": 12884
@@ -2447,6 +2850,10 @@
       {
         "date": "2026-12-31",
         "price": 5353
+      },
+      {
+        "date": "2027-01-01",
+        "price": 6294
       }
     ],
     "lo": 5353
@@ -2456,6 +2863,10 @@
       {
         "date": "2026-12-31",
         "price": 6026
+      },
+      {
+        "date": "2027-01-01",
+        "price": 6034
       }
     ],
     "lo": 6026
@@ -2465,6 +2876,10 @@
       {
         "date": "2026-12-31",
         "price": 4987
+      },
+      {
+        "date": "2027-01-01",
+        "price": 4995
       }
     ],
     "lo": 4987
@@ -2474,6 +2889,10 @@
       {
         "date": "2026-12-31",
         "price": 8986
+      },
+      {
+        "date": "2027-01-01",
+        "price": 10977
       }
     ],
     "lo": 8986
@@ -2482,6 +2901,10 @@
     "series": [
       {
         "date": "2026-12-31",
+        "price": 1468
+      },
+      {
+        "date": "2027-01-01",
         "price": 1468
       }
     ],
@@ -2492,6 +2915,10 @@
       {
         "date": "2026-12-31",
         "price": 11892
+      },
+      {
+        "date": "2027-01-01",
+        "price": 12146
       }
     ],
     "lo": 11892
@@ -2501,6 +2928,10 @@
       {
         "date": "2026-12-31",
         "price": 3934
+      },
+      {
+        "date": "2027-01-01",
+        "price": 4229
       }
     ],
     "lo": 3934
@@ -2510,6 +2941,10 @@
       {
         "date": "2026-12-31",
         "price": 3672
+      },
+      {
+        "date": "2027-01-01",
+        "price": 4338
       }
     ],
     "lo": 3672
@@ -2519,6 +2954,10 @@
       {
         "date": "2026-12-31",
         "price": 5841
+      },
+      {
+        "date": "2027-01-01",
+        "price": 5859
       }
     ],
     "lo": 5841
@@ -2527,6 +2966,10 @@
     "series": [
       {
         "date": "2026-12-31",
+        "price": 2499
+      },
+      {
+        "date": "2027-01-01",
         "price": 2499
       }
     ],
@@ -2537,26 +2980,65 @@
       {
         "date": "2026-12-31",
         "price": 4900
+      },
+      {
+        "date": "2027-01-01",
+        "price": 4892
       }
     ],
-    "lo": 4900
+    "lo": 4892
   },
   "SSA-YTO-rt": {
     "series": [
       {
         "date": "2026-12-31",
         "price": 5146
+      },
+      {
+        "date": "2027-01-01",
+        "price": 5145
       }
     ],
-    "lo": 5146
+    "lo": 5145
   },
   "SSA-YVR-rt": {
     "series": [
       {
         "date": "2026-12-31",
         "price": 5298
+      },
+      {
+        "date": "2027-01-01",
+        "price": 5298
       }
     ],
     "lo": 5298
+  },
+  "SSA-GPS-rt": {
+    "series": [
+      {
+        "date": "2027-01-01",
+        "price": 6715
+      }
+    ],
+    "lo": 6715
+  },
+  "SSA-IPC-rt": {
+    "series": [
+      {
+        "date": "2027-01-01",
+        "price": 11070
+      }
+    ],
+    "lo": 11070
+  },
+  "SSA-MIL-rt": {
+    "series": [
+      {
+        "date": "2027-01-01",
+        "price": 4477
+      }
+    ],
+    "lo": 4477
   }
 }
